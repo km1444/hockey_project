@@ -50,7 +50,7 @@ def index(request):
         # 'table_name': 'Career Leaders for Goals',
         'table_name': 'Most Goals Career',
         'table_description':
-        'Лидеры по голам за карьеру в высшей лиге советского хоккея',
+        'Лидеры по голам за карьеру в высшей лиге',
         'title': 'Лидеры по голам за карьеру в высшей лиге советского хоккея'
     }
     return render(request, template, context)
@@ -237,7 +237,7 @@ def player_detail(request, id):
 def best_of_season(request, season, stat_rule):
     player_scores = Statistic.objects.filter(
         season__name=season).values(
-            'name__id', 'name__name', 'age', 'team__slug').annotate(
+            'name__id', 'name__name', 'age', 'team__title').annotate(
                 game=Sum('game'),
                 goal=Sum('goal'),
                 assist=Sum('assist'),
@@ -262,7 +262,8 @@ def best_of_season(request, season, stat_rule):
         'previous_season': prev_next_season(season)[1],
         'next_season': prev_next_season(season)[0],
         'page_obj': player_scores,
-        'stat_rule': stat_rule_context,
+        'stat_rule_context': stat_rule_context,
+        'stat_rule': stat_rule,
         'title': f"{title_description} сезона {season} в высшей лиге"
     }
     return render(request, template, context)
@@ -347,12 +348,12 @@ def statistic(request, stat_rule):
             'table_description': (
                 'Лидеры по '
                 + f'{dict_rule[rule[0]]}'
-                + ' за карьеру в высшей лиге советского хоккея'
+                + ' за карьеру в высшей лиге'
             ),
             'title': (
                 'Лидеры по '
                 + f'{dict_rule[rule[0]]}'
-                + ' за карьеру в высшей лиге советского хоккея'
+                + ' за карьеру в высшей лиге'
             )
         }
     elif rule[1] == 'season':
@@ -382,12 +383,12 @@ def statistic(request, stat_rule):
             'table_description': (
                 'Лидеры по '
                 + f'{dict_rule[rule[0]]}'
-                + ' за сезон в высшей лиге советского хоккея'
+                + ' за сезон в высшей лиге'
             ),
             'title': (
                 'Лидеры по '
                 + f'{dict_rule[rule[0]]}'
-                + ' за сезон в высшей лиге советского хоккея'
+                + ' за сезон в высшей лиге'
             )
         }
     elif rule[1] == 'yearly':
@@ -466,7 +467,7 @@ def create_table(request, season):
         season__name=season).values(
             'name__id',
             'name__name',
-            'team__slug').annotate(
+            'team__title').annotate(
                 game=Sum('game'),
                 point=Sum('point')).order_by(
                     '-point',
@@ -475,7 +476,7 @@ def create_table(request, season):
         season__name=season).values(
             'name__id',
             'name__name',
-            'team__slug').annotate(
+            'team__title').annotate(
                 game=Sum('game'),
                 goal=Sum('goal')).order_by(
                     '-goal',
@@ -484,7 +485,7 @@ def create_table(request, season):
         season__name=season).values(
             'name__id',
             'name__name',
-            'team__slug').annotate(
+            'team__title').annotate(
                 game=Sum('game'),
                 assist=Sum('assist')).order_by(
                     '-assist',
@@ -493,7 +494,7 @@ def create_table(request, season):
         season__name=season).values(
             'name__id',
             'name__name',
-            'team__slug').annotate(
+            'team__title').annotate(
                 game=Sum('game'),
                 penalty=Sum('penalty')).order_by(
                     '-penalty',
@@ -645,21 +646,24 @@ def history_team(request, team):
     else:
         end_word = 'ов'
     present_in_league_one = False
-    if str(team) in list(all_team_league_one.keys()):
-        present_in_league_one = True
-    context = {
-        'team_view_general': team_view_general,
-        'team': team,
-        'count_season': count_season,
-        'end_word': end_word,
-        'top_goal': top_goal(team),
-        'top_point': top_point(team),
-        'top_s_goal': top_season_goal(team),
-        'top_s_point': top_season_point(team),
-        'present_in_league_one': present_in_league_one,
-    }
-    template = 'posts/history_team.html'
-    return render(request, template, context)
+    if count_season > 0:
+        if str(team) in list(all_team_league_one.keys()):
+            present_in_league_one = True
+        context = {
+            'team_view_general': team_view_general,
+            'team': team,
+            'count_season': count_season,
+            'end_word': end_word,
+            'top_goal': top_goal(team),
+            'top_point': top_point(team),
+            'top_s_goal': top_season_goal(team),
+            'top_s_point': top_season_point(team),
+            'present_in_league_one': present_in_league_one,
+        }
+        template = 'posts/history_team.html'
+        return render(request, template, context)
+    else:
+        return redirect('liga2_teams:history_team', str(team))
 
 
 class SearchResultsView(ListView):
@@ -858,3 +862,40 @@ def champions_leagues(request):
     }
     template = 'posts/champions_leagues.html'
     return render(request, template, context)
+
+
+def teams_list(request):
+    q = request.GET.get('q', '')
+    qs = Team.objects.all()
+    if q:
+        qs = qs.filter(
+            title__icontains=q.title()) | qs.filter(city__icontains=q.title())
+
+    paginator = Paginator(qs, 24)  # 24 команды на страницу
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+
+    context = {
+        'teams': page_obj,
+        'page_obj': page_obj,
+        'is_paginated': page_obj.has_other_pages(),
+    }
+    return render(request, 'posts/teams.html', context)
+
+
+def seasons_list(request):
+    q = request.GET.get('q', '')
+    qs = Season.objects.all().order_by('name')
+    if q:
+        qs = qs.filter(name__icontains=q) | qs.filter(city__icontains=q)
+
+    paginator = Paginator(qs, 16)  # 16 сезонов на страницу
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+
+    context = {
+        'seasons': page_obj,
+        'page_obj': page_obj,
+        'is_paginated': page_obj.has_other_pages(),
+    }
+    return render(request, 'posts/seasons.html', context)

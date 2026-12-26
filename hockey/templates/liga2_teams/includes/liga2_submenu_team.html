@@ -1,4 +1,37 @@
-<div class="submenu">
+<div class="submenu py-2 mb-4 border-top border-bottom border-ink">
+  <ul class="container d-flex flex-wrap list-unstyled m-0 p-0 justify-content-start align-items-center">
+    {% with request.resolver_match.view_name as view_name %}
+
+    <!-- История команды -->
+    <li class="nav-item-retro {% if view_name == 'liga2_teams:history_team' %}active{% endif %}">
+      <a href="{% url 'liga2_teams:history_team' team %}">История {{ team }}</a>
+    </li>
+    
+    <!-- Лидеры сезона -->
+    <li class="nav-item-retro {% if view_name == 'liga2_teams:season_leaders' %}active{% endif %}">
+      <a href="{% url 'liga2_teams:season_leaders' team %}">Лидеры сезона</a>
+    </li>
+    
+    <!-- Лидеры карьеры -->
+    <li class="nav-item-retro {% if view_name == 'liga2_teams:career_leaders' %}active{% endif %}">
+      <a href="{% url 'liga2_teams:career_leaders' team %}">Лидеры за карьеру</a>
+    </li>
+    
+    <!-- Полевые игроки -->
+    <li class="nav-item-retro {% if view_name == 'liga2_teams:all_players_on_team' %}active{% endif %}">
+      <a href="{% url 'liga2_teams:all_players_on_team' team %}">Полевые</a>
+    </li>
+    
+    <!-- Вратари -->
+    <li class="nav-item-retro {% if view_name == 'liga2_teams:first_league_team_goalkeepers' %}active{% endif %}">
+      <a href="{% url 'liga2_teams:first_league_team_goalkeepers' team %}">Вратари</a>
+    </li>
+    
+    {% endwith %}
+  </ul>
+</div>
+
+{% comment %} <div class="submenu">
     <ul>
       {% with request.resolver_match.view_name as view_name %}
       <li style="{% if view_name  == 'liga2_teams:history_team' %}background-color: #0b6186{% endif %}"><a href="{% url 'liga2_teams:history_team' team %}"> {{ team }} history </a></li>
@@ -8,4 +41,4 @@
       <li style="{% if view_name  == 'liga2_teams:first_league_team_goalkeepers' %}background-color: #0b6186{% endif %}"><a href="{% url 'liga2_teams:first_league_team_goalkeepers' team %}">Goalies</a></li>
       {% endwith %}
     </ul>
-  </div>
+  </div> {% endcomment %}

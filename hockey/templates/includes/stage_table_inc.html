@@ -1,0 +1,38 @@
+<div class="mb-4">
+  <div class="section-subhead mb-2">
+    <h4>{{ title_text }}</h4>
+  </div>
+  <div class="table-wrap border shadow-sm rounded overflow-hidden">
+    <table class="table table-striped table-hover m-0 w-100">
+      <thead>
+        <tr>
+          <th scope="col" class="num" style="width: 8%;">Место</th>
+          <th scope="col" style="text-align: left;">Команда</th>
+          <th scope="col" class="num" style="width: 12%;" title="Матчи">И</th>
+          <th scope="col" class="num" style="width: 12%;" title="Победы">В</th>
+          <th scope="col" class="num" style="width: 12%;" title="Ничьи">Н</th>
+          <th scope="col" class="num" style="width: 12%;" title="Поражения">П</th>
+          <th scope="col" class="num" style="width: 14%;" title="Очки">Очки</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for team in team_list %}
+        <tr>
+          <td class="num" style="font-family: var(--font-head); font-weight: 700; font-size: 1rem;">{{ team.rank }}</td>
+          <td class="first" style="text-align: left; font-weight: 700;">
+            <a href="{% url 'rating:team_players_in_season' team.name.title season %}" style="color: var(--ink);">
+              {{ team.current_name }} 
+            </a>
+            <span class="text-muted fw-normal ms-1" style="font-size: 0.85rem;">г. {{ team.name.city|capfirst }}</span>
+          </td>
+          <td class="num text-muted">{{ team.games }}</td>
+          <td class="num" style="color: #2e7d32;">{{ team.wins }}</td>
+          <td class="num" style="color: #616161;">{{ team.ties }}</td>
+          <td class="num" style="color: var(--red);">{{ team.losses }}</td>
+          <td class="num text-dark"><strong>{{ team.points }}</strong></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,237 @@
+{% extends "base.html" %}
+{% load thumbnail %}
+
+{% block description %}
+  <meta name="description" content="Все 45 сезонов чемпионата СССР по хоккею с шайбой (1946–1991): победители, призеры, статистика и итоги.">
+{% endblock %}
+
+{% block title %}Сезоны советского хоккея — 45 сезонов{% endblock %}
+
+{% block hero %}
+<section class="hero">
+  <h1>Сезоны советского хоккея</h1>
+  <p class="lead">Хроника всех 45 чемпионатов СССР (1946–1991): турнирные таблицы, чемпионы, призеры и лучшие снайперы.</p>
+  
+  <!-- Форма поиска по сезонам или чемпионам -->
+  <form action="{% url 'rating:seasons' %}" method="get" class="team-filter-form">
+    <div class="input-group">
+      <input type="search" name="q" class="form-control search-input" placeholder="Поиск по году (например, 1972) или чемпиону..." value="{{ request.GET.q }}">
+      <button type="submit" class="btn btn-search text-white">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+    </div>
+  </form>
+</section>
+{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+
+    <!-- Сетка карточек сезонов -->
+    <div class="card-grid">
+      {% for season in seasons %}
+      <a href="{% url 'rating:create_table' season.name %}" class="card-link">
+        <article class="card season-card">
+          
+          <!-- Верхняя плашка с эмблемой сезона и количеством команд -->
+          <div class="card-header">
+            {% if season.emblem_season %}
+              {% thumbnail season.emblem_season "80x80" upscale=True padding=True padding_color="#FBF8F0" as im %}
+                <img src="{{ im.url }}" alt="Эмблема сезона {{ season.name }}" class="card-logo">
+              {% endthumbnail %}
+            {% else %}
+              <!-- Заглушка в виде календарного листка, если эмблемы нет -->
+              <div class="card-logo-placeholder">
+                <i class="fa-regular fa-calendar-days"></i>
+              </div>
+            {% endif %}
+            <span class="card-city num">
+              {% if season.teams_count %}{{ season.teams_count }} команд{% else %}Высшая лига{% endif %}
+            </span>
+          </div>
+
+          <!-- Основная сводка по итогам чемпионата -->
+          <div class="card-body">
+            <h3 class="card-title num">{{ season.name }}</h3>
+            <p class="card-desc">
+              {% if season.champion %}
+                Чемпион: <strong>{{ season.champion }}</strong>
+              {% else %}
+                Чемпионат СССР по хоккею
+              {% endif %}
+            </p>
+            
+            <ul class="card-stats">
+              <li>
+                <strong>Золото:</strong> 
+                <span class="text-danger fw-bold">{{ season.champion|default:"—" }}</span>
+              </li>
+              <li>
+                <strong>Серебро:</strong> 
+                <span>{{ season.silver|default:"—" }}</span>
+              </li>
+              <li>
+                <strong>Бронза:</strong> 
+                <span>{{ season.bronze|default:"—" }}</span>
+              </li>
+            </ul>
+          </div>
+
+        </article>
+      </a>
+      {% empty %}
+        <div class="col-12 text-center py-5">
+          <p class="no-results">По вашему запросу «{{ request.GET.q }}» сезонов не найдено. Попробуйте ввести другой год.</p>
+        </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+<!-- Пагинация (если сезоны разбиты на страницы) -->
+{% comment %} {% if is_paginated %}
+<section class="section pagination-wrap pt-0">
+  <div class="container">
+    <nav aria-label="Page navigation">
+      <ul class="pagination pagination-retro justify-content-center">
+        {% if page_obj.has_previous %}
+          <li class="page-item-retro">
+            <a class="page-link-retro nav-text" href="?q={{ request.GET.q }}&page={{ page_obj.previous_page_number }}">← Назад</a>
+          </li>
+        {% else %}
+          <li class="page-item-retro disabled">
+            <span class="page-link-retro nav-text opacity-50">← Назад</span>
+          </li>
+        {% endif %}
+
+        {% for num in page_obj.paginator.page_range %}
+          {% if page_obj.number == num %}
+            <li class="page-item-retro active">
+              <span class="page-link-retro num-text">{{ num }}</span>
+            </li>
+          {% elif num|add:"-1" == page_obj.number or num|add:"1" == page_obj.number %}
+            <li class="page-item-retro">
+              <a class="page-link-retro num-text" href="?q={{ request.GET.q }}&page={{ num }}">{{ num }}</a>
+            </li>
+          {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+          <li class="page-item-retro">
+            <a class="page-link-retro nav-text" href="?q={{ request.GET.q }}&page={{ page_obj.next_page_number }}">Вперед →</a>
+          </li>
+        {% else %}
+          <li class="page-item-retro disabled">
+            <span class="page-link-retro nav-text opacity-50">Вперед →</span>
+          </li>
+        {% endif %}
+      </ul>
+    </nav>
+  </div>
+</section>
+{% endif %} {% endcomment %}
+      <div class="d-flex justify-content-center my-4">
+        {% include 'posts/includes/paginator.html' %}
+      </div>
+
+<!-- Дополнительные стили для карточек сезонов -->
+<style>
+  .season-card {
+    background: #fff;
+    border: 1px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+
+  .card-link:hover .season-card {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--red);
+    border-color: var(--red);
+  }
+
+  .card-link:hover .card-title {
+    color: var(--red);
+  }
+
+  .season-card .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    background-color: #FBF8F0;
+    border-bottom: 1px dashed var(--line);
+  }
+
+  .card-logo-placeholder {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    background: var(--paper);
+  }
+
+  .card-city {
+    font-family: var(--font-head);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+    background: var(--paper);
+    padding: 0.2rem 0.5rem;
+    border: 1px solid var(--line);
+  }
+
+  .season-card .card-body {
+    padding: 1rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .season-card .card-title {
+    font-family: var(--font-head);
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin: 0 0 0.25rem 0;
+    color: var(--ink);
+    transition: color 0.15s ease;
+  }
+
+  .season-card .card-desc {
+    font-size: 0.85rem;
+    color: var(--ink);
+    opacity: 0.75;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px double var(--line);
+  }
+
+  .season-card .card-stats {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  .season-card .card-stats li {
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+{% endblock %}

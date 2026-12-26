@@ -1,38 +1,65 @@
 {% load static %}
 {% load thumbnail %}
 
-<div style="display:flex; padding-left: 10px; padding-bottom: 10px">
-	<div class="media-item logo">
+<div class="team-header-card d-flex flex-column flex-md-row align-items-center align-items-md-start mb-4">
+  
+  <!-- Архивное фото/эмблема клуба -->
+  <div class="team-emblem-wrapper mb-3 mb-md-0 me-md-4">
     {% thumbnail team.emblem "125x125" upscale=True as im %}
-      <img class="card-img-bottom mt-2" src="{{ im.url }}">
-    {% endthumbnail %}
-	</div>
-  <div style="font: 14px; color: #000; padding-left: 10px">
-    <h1>
-      <span>
+      <img src="{{ im.url }}" alt="Логотип {{ team.title }}" class="team-emblem-img">
+    {% empty %}
+      <!-- Заглушка, если нет эмблемы -->
+      <div class="team-emblem-placeholder">🏒</div>
+    {% thumbnail team.emblem "125x125" upscale=True as im %}{% endthumbnail %}{% endthumbnail %}
+  </div>
+
+  <!-- Паспорт команды и исторические рекорды -->
+  <div class="team-info-body w-100">
+    <div class="team-title-block border-bottom border-ink pb-2 mb-3">
+      <h1 class="logo-title m-0">
         <a class="text-decoration-none text-reset" href="{% url 'rating:history_team' team %}">
           {{ team.title }}
         </a>
-      </span>
-    </h1>
-    <h3>
-      <span>
-        {{ team.city }}
-      </span>
-    </h3>
-    <p><strong>All-time Goals Leader</strong>: 
-      <a href="{% url 'rating:player_detail' top_goal.name__id %}">
-        {{ top_goal.name__name }}
-      </a>, {{ top_goal.goal }} 
-    </p>
-    <p><strong>All-time Points Leader</strong>: <a href="{% url 'rating:player_detail' top_point.name__id %}">
-      {{ top_point.name__name }}
-    </a>, {{ top_point.point }}  </p>
-    <p><strong>Most Goals, Season</strong>: <a href="{% url 'rating:player_detail' top_s_goal.name__id %}">
-      {{ top_s_goal.name__name }}
-    </a>, {{ top_s_goal.goal }} </p>
-    <p><strong>Most Points, Season</strong>: <a href="{% url 'rating:player_detail' top_s_point.name__id %}">
-      {{ top_s_point.name__name }}
-    </a>, {{ top_s_point.point }} </p>
+      </h1>
+      <h3 class="league-subtitle m-0 mt-1 text-uppercase tracking-wider fw-bold" style="color: var(--gold);">
+        г. {{ team.city }}
+      </h3>
+    </div>
+
+    <!-- Раздел исторических рекордов (Сводка прессы) -->
+    <div class="team-records-grid">
+      <p class="record-line">
+        <span class="record-label">Лучший снайпер в истории:</span>
+        <span class="record-value">
+          <a href="{% url 'rating:player_detail' top_goal.name__id %}" class="record-link">{{ top_goal.name__name }}</a> 
+          <strong class="num text-dark ms-1">{{ top_goal.goal }}</strong>
+        </span>
+      </p>
+      
+      <p class="record-line">
+        <span class="record-label">Лучший бомбардир в истории:</span>
+        <span class="record-value">
+          <a href="{% url 'rating:player_detail' top_point.name__id %}" class="record-link">{{ top_point.name__name }}</a> 
+          <strong class="num text-dark ms-1">{{ top_point.point }}</strong>
+        </span>
+      </p>
+      
+      <p class="record-line">
+        <span class="record-label">Рекорд голов за сезон:</span>
+        <span class="record-value">
+          <a href="{% url 'rating:player_detail' top_s_goal.name__id %}" class="record-link">{{ top_s_goal.name__name }}</a> 
+          <strong class="num text-dark ms-1">{{ top_s_goal.goal }}</strong>
+        </span>
+      </p>
+      
+      <p class="record-line">
+        <span class="record-label">Рекорд очков за сезон:</span>
+        <span class="record-value">
+          <a href="{% url 'rating:player_detail' top_s_point.name__id %}" class="record-link">{{ top_s_point.name__name }}</a> 
+          <strong class="num text-dark ms-1">{{ top_s_point.point }}</strong>
+        </span>
+      </p>
+    </div>
   </div>
+
 </div>

@@ -10,61 +10,101 @@
 {% endblock %}
 
 {% block content %}
-<div class="container col-sm-4 p-1 my-1">
-  <h4 align="center"> {{ table_description }} </h4>
-</div>
 
-<div class="container col-sm-4 p-1 my-1">
-  <table class="table table-striped table-bordered table-hover table-sm">
-    <thead>
-      <tr>
-        <th>#</th>
-        <th>Player</th>
-        <th>GP</th>
-          {% if table_name == 'Most Points Career League 1' or table_name == 'Most Points Single Season League 1' %}
-            <th>PTS</th>
-            {% elif table_name == 'Most Goals Career League 1' or table_name == 'Most Goals Single Season League 1' or table_name == 'Yearly Leaders for Goals League 1' %}
-            <th>G</th>
-            {% elif table_name == 'Most Assists Career League 1' or table_name == 'Most Assists Single Season League 1' %}
-            <th>A</th>
-            {% elif table_name == 'Most Penaltys Career League 1' or table_name == 'Most Penaltys Single Season League 1' %}
-            <th>PIM</th>
-          {% endif %}
+<div class="container section pt-2">
 
-          {% if table_name == 'Most Points Single Season League 1' or table_name == 'Most Goals Single Season League 1' or table_name == 'Most Assists Single Season League 1' or table_name == 'Most Penaltys Single Season League 1' or table_name == 'Yearly Leaders for Goals League 1' %}
-            <th>Season</th>
-          {% endif %}
-      </tr>
-    </thead>
-    <tbody>
-      {% for post in list_of_scorers %}
-      <tr>
-        <td>{{ start_index | add:forloop.counter }}.</td>
-        <td class="first">
-          <a class="text-decoration-none text-reset" href="{% url 'rating:player_detail' post.name__id %}">
-            {{ post.name__name }}
-          </a>
-        <td>{{ post.game }}</td>
+ <!-- Заголовок страницы с архивной линией --> 
+  <div class="page-head mb-4 text-center">
+    <h1>{{ table_description }}</h1>
+  </div>
+
+  <!-- Адаптивная обертка таблицы (без жесткого сжатия) -->
+  <div class="row justify-content-center">
+    <div class="col-12 col-xl-10">
+
+      <div class="table-wrap border shadow-sm rounded overflow-hidden mb-4">
+        <table class="table table-striped table-hover m-0 w-100">
+          <thead>
+            <tr>
+              <th scope="col" class="num" style="width: 8%; text-align: center;">#</th>
+              <th scope="col" style="text-align: left;">Игрок</th>
+              <th scope="col" class="num" style="width: 15%; text-align: center;" title="Матчи">И</th>
+              
+              <!-- Динамические колонки хоккейных метрик -->
+              {% if table_name in "'Most Points Career League 1', 'Most Points Single Season League 1'" %}
+                <th scope="col" class="num" style="width: 18%; text-align: center;" title="Очки">Очки</th>
+              {% elif table_name in "'Most Goals Career League 1', 'Most Goals Single Season League 1', 'Yearly Leaders for Goals League 1'" %}
+                <th scope="col" class="num" style="width: 18%; text-align: center;" title="Голы">Голы</th>
+              {% elif table_name in "'Most Assists Career League 1', 'Most Assists Single Season League 1'" %}
+                <th scope="col" class="num" style="width: 18%; text-align: center;" title="Передачи">Пасы</th>
+              {% elif table_name in "'Most Penaltys Career League 1', 'Most Penaltys Single Season League 1'" %}
+                <th scope="col" class="num" style="width: 18%; text-align: center;" title="Штрафное время в минутах">Штр</th>
+              {% endif %}
+
+              <!-- Динамическая колонка сезона -->
+              {% if table_name in "'Most Points Single Season League 1', 'Most Goals Single Season League 1', 'Most Assists Single Season League 1', 'Most Penaltys Single Season League 1', 'Yearly Leaders for Goals League 1'" %}
+                <th scope="col" class="num" style="width: 20%; text-align: center;">Сезон</th>
+              {% endif %}
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for post in list_of_scorers %}
+              <tr>
+                <td class="num text-muted" style="text-align: center; font-size: 0.85rem; opacity: 0.6;">{{ start_index | add:forloop.counter }}.</td>
+                <td class="first" style="text-align: left; font-weight: 700;">
+                  <a class="text-decoration-none text-reset" href="{% url 'rating:player_detail' post.name__id %}">
+                    {{ post.name__name }}
+                  </a>
+                </td>
+                <td class="num">{{ post.game }}</td>
+            
+                {% if table_name in "'Most Points Career League 1', 'Most Points Single Season League 1'" %}
+                  <td class="num">{{ post.point }}</td>
+                {% elif table_name in "'Most Goals Career League 1', 'Most Goals Single Season League 1', 'Yearly Leaders for Goals League 1'" %}
+                  <td class="num">{{ post.goal }}</td>
+                {% elif table_name in "'Most Assists Career League 1', 'Most Assists Single Season League 1'" %}
+                  <td class="num">{{ post.assist }}</td>
+                {% elif table_name in "'Most Penaltys Career League 1', 'Most Penaltys Single Season League 1'" %}
+                  <td class="num">{{ post.penalty }}</td>
+                {% endif %}
+                
+                {% if table_name in "'Most Points Single Season League 1', 'Most Goals Single Season League 1', 'Most Assists Single Season League 1', 'Most Penaltys Single Season League 1', 'Yearly Leaders for Goals League 1'" %}
+                  <td class="num">{{ post.season__name }}</td>
+                {% endif %}
+              </tr>
+            {% endfor %}  
+          </tbody>
       
-        {% if table_name == 'Most Points Career League 1' or table_name == 'Most Points Single Season League 1' %}
-          <td>{{ post.point }}</td>
-        {% elif table_name == 'Most Goals Career League 1' or table_name == 'Most Goals Single Season League 1' or table_name == 'Yearly Leaders for Goals League 1' %}
-          <td>{{ post.goal }}</td>
-        {% elif table_name == 'Most Assists Career League 1' or table_name == 'Most Assists Single Season League 1' %}
-          <td>{{ post.assist }}</td>
-        {% elif table_name == 'Most Penaltys Career League 1' or table_name == 'Most Penaltys Single Season League 1' %}
-          <td>{{ post.penalty }}</td>
-        {% endif %}
-           
-        {% if table_name == 'Most Points Single Season League 1' or table_name == 'Most Goals Single Season League 1' or table_name == 'Most Assists Single Season League 1' or table_name == 'Most Penaltys Single Season League 1' or table_name == 'Yearly Leaders for Goals League 1' %}
-          <td>{{ post.season__name }}</td>
-        {% endif %}
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-  {% include 'posts/includes/paginator_for_class.html' %}
+        </table>
+      </div>
+
+      <div class="d-flex justify-content-center my-4">
+      {% include 'posts/includes/paginator_for_class.html' %}
+      </div>
+    </div>
+  </div>
+
 </div>
 
+<!-- Локальные стили для поддержки универсальной таблицы -->
+<style>
+  /* Сброс ограничений ширины для исключения горизонтального скролла */
+  .table-wrap .table {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .table tbody tr td {
+    vertical-align: middle;
+  }
+
+  /* Красивые подписи для полной расшифровки хоккейных терминов в шапке */
+  .table thead th.num {
+    font-family: var(--font-head);
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+</style>
 {% endblock %}
   

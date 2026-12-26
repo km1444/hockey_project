@@ -1,14 +1,14 @@
 <tr>
-    <td>{{ team.rank }}</td>
-    <td class="first">
-      <a href="{% url 'rating:team_players_in_season' team.name.title season %}">
-        {{ team.current_name }} 
-      </a> 
-      {{ team.name.city|capfirst }}
-    </td>
-    <td>{{ team.games }}</td>
-    <td>{{ team.wins }}</td>
-    <td>{{ team.ties }}</td>
-    <td>{{ team.losses }}</td>
-    <td>{{ team.points }}</td>
+  <td class="num" style="font-family: var(--font-head); font-weight: 700; font-size: 1rem;">{{ team.rank }}</td>
+  <td class="first" style="text-align: left; font-weight: 700;">
+    <a href="{% url 'rating:team_players_in_season' team.name.title season %}" style="color: var(--ink);">
+      {{ team.current_name }} 
+    </a>
+    <span class="text-muted fw-normal ms-1" style="font-size: 0.85rem;">г. {{ team.name.city|capfirst }}</span>
+  </td>
+  <td class="num text-muted">{{ team.games }}</td>
+  <td class="num" style="color: #2e7d32;">{{ team.wins }}</td>
+  <td class="num" style="color: #616161;">{{ team.ties }}</td>
+  <td class="num" style="color: var(--red);">{{ team.losses }}</td>
+  <td class="num text-dark"><strong>{{ team.points }}</strong></td>
 </tr>

@@ -1,67 +1,98 @@
-<div class="container col-sm-5 p-1 my-1">
-    <h6>Статистика игрока в Первой лиге и Переходных турнирах</h6>
-    <table class="table table-bordered table-hover table-sm">
+<div class="mb-4">
+    <!-- Архивный подзаголовок секции -->
+  <div class="section-subhead mb-3">
+    <h2 style="font-size: 1.3rem; margin: 0;">Статистика в Первой лиге и Переходных турнирах</h2>
+  </div>
+
+  <!-- Адаптивная обертка таблицы (без жесткого сжатия и горизонтальной прокрутки) -->
+  <div class="table-wrap border shadow-sm rounded overflow-hidden">
+    <table class="table table-striped table-hover m-0 w-100">
       <thead>
         <tr>
-          <th>Season</th>
-          <th>Age</th>
-          <th>Team</th>
-          <th>Game</th>
-          <th>Goal</th>
-          <th>Penalty</th>
+          <th scope="col" style="text-align: left; width: 15%;">Сезон</th>
+          <th scope="col" class="num" style="width: 10%;">Возраст</th>
+          <th scope="col" style="text-align: left; width: 25%;">Команда</th>
+          <th scope="col" class="num" title="Матчи" style="width: 10%;">Игры</th>
+          <th scope="col" class="num" title="Голы" style="width: 10%;">Проп. шайбы</th>
+          <th scope="col" class="num" title="Штрафное время в минутах" style="width: 10%;">Штр</th>
         </tr>
       </thead>
       <tbody>
         {% for post in page_obj %}
         <tr>
-          <td>
+          <!-- Сезон с ретро-красным акцентом -->
+          <td style="text-align: left; font-family: var(--font-head); font-weight: 700;">
             {% ifchanged post.season__name %}
-              <a href="{% url 'liga2_seasons:liga2_season' post.season__name %}">
+              <a href="{% url 'liga2_seasons:liga2_season' post.season__name %}" style="color: var(--red); text-decoration: none;">
                 {{ post.season__name }}
               </a>
             {% endifchanged %}
           </td>
-          <td>
+
+          <!-- Возраст -->
+          <td class="num text-muted" style="font-size: 0.9rem;">
             {% ifchanged post.age %}
               {{ post.age }}
             {% endifchanged %}
           </td>
-          <td>
-              <a href="{% url 'liga2_players:players_team_season' post.team__title post.season__name %}"> 
+
+          <!-- Название команды -->
+          <td style="text-align: left; font-weight: 700;">
+              <a href="{% url 'liga2_players:players_team_season' post.team__title post.season__name %}" style="color: var(--ink);"> 
                   {{ post.team__title }}
               </a>
           </td>
-          <td>{{ post.game }}</td>
-          <td>{{ post.goal_against }}</td>
-          <td>{{ post.penalty }}</td>
+
+          <!-- Моноширинные цифры статистики -->
+          <td class="num text-dark">{{ post.game }}</td>
+          <td class="num" style="color: #2e7d32;">{{ post.goal_against }}</td>
+          <td class="num text-muted">{{ post.penalty }}</td>
         </tr>
         {% endfor %}
       </tbody>
-      <tfoot>
-      <tr>
-        <th>{{ count }} s</th>
-        <th></th>
-        <th></th>
-        <th>{{ game }}</th>
-        <th>{{ goal_against }}</th>
-        <th>{{ penalty }}</th>
-      </tr>
+
+      <!-- Подвал с архивными итогами -->
+      <tfoot class="table-group-divider" style="border-top: 2px solid var(--ink); background-color: rgba(30, 27, 22, 0.02);">
+        <tr class="fw-bold" style="border-bottom: 1px dashed var(--line);">
+          <td scope="row" style="text-align: left; font-family: var(--font-head); text-transform: uppercase; font-size: 0.8rem; color: var(--ink);">
+            Итого ({{ count }} с.)
+          </td>
+          <td></td>
+          <td></td>
+            <td class="num text-dark">{{ game }}</td>
+          <td class="num" style="color: #2e7d32;">{{ goal_against }}</td>
+          <td class="num text-muted"> {{ penalty }}</td>
+        </tr>
+
+        <!-- Суммарно по командам, если хоккеист сменил несколько клубов в Первой лиге -->
       {% if amount_teams != 1 %}
         {% for elem in group_teams %}
-        <tr>
+          <tr style="font-size: 0.9rem; opacity: 0.9;">
           <td></td>
           <td></td>
-          <td>
-              <a href="{% url 'rating:all_time_all_player_one_team' elem.team__title %}"> 
-                  {{ elem.team__title }}
+            <td style="text-align: left; font-style: italic;">
+              <a href="{% url 'rating:all_time_all_player_one_team' elem.team__title %}" style="color: var(--ink); text-decoration: underline;"> 
+                Всего за {{ elem.team__title }}
               </a>
           </td>
-          <td>{{ elem.game }}</td>
-          <td>{{ elem.goal_against }}</td>
-          <td>{{ elem.penalty }}</td>
+          <td class="num text-muted">{{ elem.game }}</td>
+          <td class="num text-muted">{{ elem.goal_against }}</td>
+          <td class="num text-muted">{{ elem.penalty }}</td>
         </tr>
         {% endfor %}
       {% endif %}
       </tfoot>
     </table>
-  </div>
+   </div>
+</div>
+
+<style>
+  /* Локальное обеспечение адаптивности внутри инклуда */
+  .table-wrap .table {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .table tbody tr td, .table tfoot tr th, .table tfoot tr td {
+    vertical-align: middle;
+  }
+</style>

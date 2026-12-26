@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% load thumbnail %}
+
+
+{% block title %}Команды советского хоккея — 45 сезонов{% endblock %}
+
+{% comment %} {% block hero %}
+<section class="hero">
+  <h1>Команды советского хоккея</h1>
+  <p class="lead">Клубы высшей и первой лиг СССР (1946–1991): эмблемы, города, достижения и лучшие игроки.</p>
+  <!-- Фильтр можно вынести на отдельную строку, если будет много параметров -->
+  <form action="{% url 'rating:teams' %}" method="get" class="team-filter-form">
+    <div class="input-group">
+      <input type="search" name="q" class="form-control search-input" placeholder="Поиск по названию или городу..." value="{{ request.GET.q }}">
+      <button type="submit" class="btn btn-search"><i class="fa-solid fa-magnifying-glass"></i></button>
+    </div>
+  </form>
+</section>
+{% endblock %} {% endcomment %}
+
+{% block content %}
+
+<section class="hero">
+  <h1>Команды советского хоккея</h1>
+  <p class="lead">Клубы высшей и первой лиг СССР (1946–1991): эмблемы, города, достижения и лучшие игроки.</p>
+  <!-- Фильтр можно вынести на отдельную строку, если будет много параметров -->
+  <form action="{% url 'rating:teams_list' %}" method="get" class="team-filter-form">
+    <div class="input-group">
+      <input type="search" name="q" class="form-control search-input" placeholder="Поиск по названию или городу..." value="{{ request.GET.q }}">
+      <button type="submit" class="btn btn-search text-paper">
+        <i class="fa-solid fa-magnifying-glass">
+          Найти
+        </i>
+      </button>
+    </div>
+  </form>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <!-- Сетка карточек: 4 в ряд на десктопе, 2 на планшете, 1 на мобильном -->
+    <div class="card-grid">
+      {% for team in teams %}
+      <a href="{% url 'rating:history_team' team %}" class="card-link">
+        <article class="card">
+          <div class="card-header">
+            {% if team.emblem %}
+                {% thumbnail team.emblem "80x80" upscale=True padding=True padding_color="#FBF8F0" as im %}
+                    <img src="{{ im.url }}">
+                {% endthumbnail %}
+              {% comment %} <img src="{{ team.emblem }}" alt="{{ team.title }}" class="card-logo"> {% endcomment %}
+            {% else %}
+              <!-- Заглушка-иконка, если нет эмблемы -->
+              <div class="card-logo-placeholder">
+                <i class="fa-regular fa-shield-half"></i>
+              </div>
+            {% endif %}
+            <span class="card-city">{{ team.city }}</span>
+          </div>
+
+          <div class="card-body">
+            <h3 class="card-title">{{ team.title }}</h3>
+            <p class="card-desc">
+              {{ team.years }} • {{ team.arena }}
+            </p>
+            <ul class="card-stats">
+              <li><strong>Чемпионаты:</strong> {{ team.championships|default:"—" }}</li>
+              <li><strong>Кубки:</strong> {{ team.cups|default:"—" }}</li>
+            </ul>
+          </div>
+        </article>
+      </a>
+      {% empty %}
+      <p class="no-results">По вашему запросу ничего не найдено. Попробуйте другой запрос.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Пагинация (если используется Django Paginator) -->
+{% comment %} {% if is_paginated %}
+<section class="section pagination-wrap">
+  <div class="container">
+    <nav aria-label="Page navigation">
+      <ul class="pagination">
+        {% if page_obj.has_previous %}
+          <li class="page-item"><a class="page-link" href="?q={{ request.GET.q }}&page={{ page_obj.previous_page_number }}">←</a></li>
+        {% else %}
+          <li class="page-item disabled"><span class="page-link">←</span></li>
+        {% endif %}
+
+        {% for num in page_obj.paginator.page_range %}
+          {% if page_obj.number == num %}
+            <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+          {% elif num|add:"-1" == page_obj.number or num|add:"1" == page_obj.number %}
+            <li class="page-item"><a class="page-link" href="?q={{ request.GET.q }}&page={{ num }}">{{ num }}</a></li>
+          {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+          <li class="page-item"><a class="page-link" href="?q={{ request.GET.q }}&page={{ page_obj.next_page_number }}">→</a></li>
+        {% else %}
+          <li class="page-item disabled"><span class="page-link">→</span></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </div>
+</section>
+{% endif %} {% endcomment %}
+
+      <div class="d-flex justify-content-center my-4">
+        {% include 'posts/includes/paginator.html' %}
+      </div>
+{% endblock %}

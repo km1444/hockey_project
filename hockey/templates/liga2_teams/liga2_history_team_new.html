@@ -1,0 +1,169 @@
+{% extends 'liga_2_base.html' %}
+{% load static %}
+
+{% block description %}
+  <meta name="description" content="Все сезоны {{ team }} {{ team.city }} в первом эшелоне советского хоккея">
+{% endblock %}
+
+{% block title %}
+  {{ team }} — Хоккейный клуб СССР
+{% endblock %}
+
+{% block content %}
+{% include 'liga2_teams/includes/liga2_header_team.html' %}
+{% include 'liga2_teams/includes/liga2_submenu_team.html' %}
+
+ <!-- Главный контейнер в газетном стиле -->
+<div class="container section">
+      <!-- Заголовок страницы с двойной архивной линией -->
+  <div class="page-head mb-4 text-center">
+    <h1 style="display: inline-block;">
+      {{ count_season }} Сезон{{ end_word }} в Первой лиге 
+      {% if present_in_major_l %}
+        <span class="league-subtitle ms-2" style="font-size: 1.1rem;">
+          (<a href="{% url 'rating:history_team' team %}" class="num-gold text-decoration-underline" style="color: var(--red);">Высшая лига</a>)
+        </span>
+      {% endif %}
+    </h1>
+  </div>
+          
+
+  <div class="row justify-content-center">
+    <div class="col-10 col-xl-9">
+      <!-- Адаптивная обертка для таблицы -->
+      <div class="table-wrap border shadow-sm rounded overflow-hidden">
+        <table class="table table-striped table-hover m-0 w-100">
+          <thead>
+            <tr>
+              <th scope="col" style="text-align: left;">Сезон</th>
+              <th scope="col" style="text-align: left;">Команда</th>
+              <th scope="col" class="num" title="Игры">И</th>
+              <th scope="col" class="num" title="Победы">В</th>
+              <th scope="col" class="num" title="Ничьи">Н</th>
+              <th scope="col" class="num" title="Поражения">П</th>
+              <th scope="col" class="num" title="Очки">Очки</th>
+              <th scope="col" class="num">Место</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for team in team_seasons %}
+              {% if team.transition_tournament %}
+                <tr>
+                  <td style="text-align: left; font-family: var(--font-head); font-weight: 700;">
+                    <a href="{% url 'liga2_seasons:liga2_season' team.season %}" style="color: var(--red); text-decoration: none;">
+                      {{ team.season }}
+                    </a>
+                  </td>
+                  <td style="text-align: left; font-weight: 700; white-space: nowrap;">
+                    <a href="{% url 'liga2_players:players_team_season' team.team_name team.season %}">
+                      {{ team.transition_tournament.current_name }}
+                    </a>
+                  </td>
+                  <td class="num" style="background-color: rgba(30, 27, 22, .015);">{{ team.transition_tournament.games }}</td>
+                  <td class="num" style="color: #2e7d32;">{{ team.transition_tournament.wins }}</td>
+                  <td class="num" style="color: #616161;">{{ team.transition_tournament.ties }}</td>
+                  <td class="num" style="color: var(--red);">{{ team.transition_tournament.losses }}</td>
+                  <td class="num text-dark"><strong>{{ team.transition_tournament.points }}</strong></td>
+                  <td class="num" style="font-family: var(--font-head); font-weight: 700; font-size: 1rem;">{{ team.transition_tournament.rank_pict }}</td>
+                </tr>
+                {% elif team.additional_tournament %}
+                  <tr>
+                    <td style="text-align: left; font-family: var(--font-head); font-weight: 700;">
+                      <a href="{% url 'liga2_seasons:liga2_season' team.season %}" style="color: var(--red); text-decoration: none;">
+                        {{ team.season }}
+                      </a>
+                    </td>
+                    <td>
+                      <a href="{% url 'liga2_players:players_team_season' team.team_name team.season %}">
+                        {{ team.additional_tournament.current_name }}
+                      </a>
+                    </td>
+                    <td class="num" style="background-color: rgba(30, 27, 22, .015);">{{ team.additional_tournament.games }}</td>
+                    <td class="num" style="color: #2e7d32;">{{ team.additional_tournament.wins }}</td>
+                    <td class="num" style="color: #616161;">{{ team.additional_tournament.ties }}</td>
+                    <td class="num" style="color: var(--red);">{{ team.additional_tournament.losses }}</td>
+                    <td class="num text-dark"><strong>{{ team.additional_tournament.points }}</strong></td>
+                    <td class="num" style="font-family: var(--font-head); font-weight: 700; font-size: 1rem;">{{ team.additional_tournament.rank }}</td>
+                  </tr>
+                {% elif team.additional_tournament_second %}
+                  <tr>
+                    <td style="text-align: left; font-family: var(--font-head); font-weight: 700;">
+                      <a href="{% url 'liga2_seasons:liga2_season' team.season %}" style="color: var(--red); text-decoration: none;">
+                        {{ team.season }}
+                      </a>
+                    </td>
+                    <td>
+                      <a href="{% url 'liga2_players:players_team_season' team.team_name team.season %}">
+                        {{ team.additional_tournament_second.current_name }}
+                      </a>
+                    </td>
+                    <td class="num" style="background-color: rgba(30, 27, 22, .015);">{{ team.additional_tournament_second.games }}</td>
+                    <td class="num" style="color: #2e7d32;">{{ team.additional_tournament_second.wins }}</td>
+                    <td class="num" style="color: #616161;">{{ team.additional_tournament_second.ties }}</td>
+                    <td class="num" style="color: var(--red);">{{ team.additional_tournament_second.losses }}</td>
+                    <td class="num text-dark"><strong>{{ team.additional_tournament_second.points }}</strong></td>
+                    <td class="num" style="font-family: var(--font-head); font-weight: 700; font-size: 1rem;">{{ team.additional_tournament_second.rank }}</td>
+                  </tr>
+                {% else %}
+                  <tr>
+                    <td style="text-align: left; font-family: var(--font-head); font-weight: 700;">
+                      <a href="{% url 'liga2_seasons:liga2_season' team.season %}" style="color: var(--red); text-decoration: none;">
+                        {{ team.season }}
+                      </a>
+                    </td>
+                    <td>
+                      <a href="{% url 'liga2_players:players_team_season' team.team_name team.season %}">
+                        {{ team.current_name }}
+                      </a>
+                    </td>
+                    <td class="num" style="background-color: rgba(30, 27, 22, .015);">{{ team.games }}</td>
+                    <td class="num" style="color: #2e7d32;">{{ team.wins }}</td>
+                    <td class="num" style="color: #616161;">{{ team.ties }}</td>
+                    <td class="num" style="color: var(--red);">{{ team.losses }}</td>
+                    <td class="num text-dark"><strong>{{ team.points }}</strong></td>
+                    <td class="num" style="font-family: var(--font-head); font-weight: 700; font-size: 1rem;">{{ team.rank }}</td>
+                  </tr>
+                  {% if team.transition_tournament_without_points %}
+                    <tr>
+                      <td></td>
+                      <td></td>
+                      <td class="num" style="background-color: rgba(30, 27, 22, .015);">{{ team.transition_tournament_without_points.games }}</td>
+                      <td class="num" style="color: #2e7d32;">{{ team.transition_tournament_without_points.wins }}</td>
+                      <td class="num" style="color: #616161;">{{ team.transition_tournament_without_points.ties }}</td>
+                      <td class="num" style="color: var(--red);">{{ team.transition_tournament_without_points.losses }}</td>
+                      <td class="num text-dark"><strong>{{ team.transition_tournament_without_points.points }}</strong></td>
+                      <td class="num" style="font-family: var(--font-head); font-weight: 700; font-size: 1rem;">{{ team.transition_tournament_without_points.rank }}</td>
+                    </tr>
+                    {% elif team.additional_tournament_without_points %}
+                      <tr>
+                        <td></td>
+                        <td></td>
+                        <td class="num" style="background-color: rgba(30, 27, 22, .015);">{{ team.additional_tournament_without_points.games }}</td>
+                        <td class="num" style="color: #2e7d32;">{{ team.additional_tournament_without_points.wins }}</td>
+                        <td class="num" style="color: #616161;">{{ team.additional_tournament_without_points.ties }}</td>
+                        <td class="num" style="color: var(--red);">{{ team.additional_tournament_without_points.losses }}</td>
+                        <td class="num text-dark"><strong>{{ team.additional_tournament_without_points.points }}</strong></td>
+                        <td class="num" style="font-family: var(--font-head); font-weight: 700; font-size: 1rem;">{{ team.additional_tournament_without_points.rank }}</td>
+                      </tr>
+                    {% elif team.additional_tournament_without_points_second %}
+                      <tr>
+                        <td></td>
+                        <td></td>
+                        <td class="num" style="background-color: rgba(30, 27, 22, .015);">{{ team.additional_tournament_without_points_second.games }}</td>
+                        <td class="num" style="color: #2e7d32;">{{ team.additional_tournament_without_points_second.wins }}</td>
+                        <td class="num" style="color: #616161;">{{ team.additional_tournament_without_points_second.ties }}</td>
+                        <td class="num" style="color: var(--red);">{{ team.additional_tournament_without_points_second.losses }}</td>
+                        <td class="num text-dark"><strong>{{ team.additional_tournament_without_points_second.points }}</strong></td>
+                        <td class="num" style="font-family: var(--font-head); font-weight: 700; font-size: 1rem;">{{ team.additional_tournament_without_points_second.rank }}</td>
+                      </tr>
+                  {% endif %}
+              {% endif %}
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

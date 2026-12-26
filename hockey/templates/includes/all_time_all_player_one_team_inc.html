@@ -1,12 +1,12 @@
 <tr>
-  <td>.</td>
-  <td class="first">
+  <td class="num text-muted" style="text-align: center; font-size: 0.85rem; opacity: 0.6;"></td>
+  <td class="first" style="text-align: left; font-weight: 700;">
     <a class="text-decoration-none text-reset"
        href="{% url 'rating:player_detail' post.name__id %}"> {{ post.name__name }}</a>
   </td>
-  <td>{{ post.games }}</td>
-  <td>{{ post.goals }}</td>
-  <td>{{ post.assists }}</td>
-  <td class="table-warning">{{ post.points }}</td>
-  <td>{{ post.penalty }}</td>
+  <td class="num">{{ post.games }}</td>
+  <td class="num">{{ post.goals }}</td>
+  <td class="num">{{ post.assists }}</td>
+  <td class="num">{{ post.points }}</td>
+  <td class="num">{{ post.penalty }}</td>
 </tr>

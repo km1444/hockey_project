@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block description %}
-  <meta name="description" content="Вратари голкиперы {{ team }} {{ team.city }} в высшем эшелоне советского хоккея">
+  <meta name="description" content="Вратари {{ team }} {{ team.city }} в первом эшелоне советского хоккея">
 {% endblock %}
 
 {% block title %}
@@ -15,7 +15,91 @@
 
 {% include 'liga2_teams/includes/liga2_submenu_team.html' %}
 
-<div class="container col-sm-5 p-1 my-1">
+<div class="container section pt-2">
+  
+  <!-- Заголовок страницы в архивном стиле -->
+  <div class="page-head mb-4 text-center">
+    <h1 style="display: inline-block;">Вратари клуба за всю историю</h1>
+  </div>
+
+  <!-- Обертка таблицы вратарей без ломающих верстку col-sm-4 -->
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-10 col-xl-8">
+      
+      <div class="table-wrap border shadow-sm rounded overflow-hidden">
+        <table class="table table-striped table-hover countLines table_sort m-0 w-100">
+          <thead>
+            <tr>
+              <th scope="col" style="width: 8%; text-align: center;">#</th>
+              <th scope="col" data-type="string" style="text-align: left; cursor: pointer;" title="Нажмите для сортировки">Вратарь</th>
+              <th scope="col" data-type="number" class="num" style="width: 20%; cursor: pointer;" title="Матчи">Игры</th>
+              <th scope="col" data-type="number" class="num" style="width: 20%; cursor: pointer;" title="Пропущенные шайбы / Голы">Проп. Шайбы</th>
+              <th scope="col" data-type="number" class="num" style="width: 18%; cursor: pointer;" title="Штрафные минуты">Штр</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for post in page_obj %}
+              <tr>
+                <!-- Ячейка автонумерации -->
+                <td class="num text-muted" style="text-align: center; font-size: 0.85rem; opacity: 0.6;"></td>
+                
+                <!-- Имя вратаря -->
+                <td class="first" style="text-align: left; font-weight: 700;">
+                  <a class="text-decoration-none text-reset hover-underline"
+                     href="{% url 'goalkeeper_app:goalkeeper_detail' post.name__id %}" style="color: var(--ink);">
+                    {{ post.name__name }}
+                  </a>
+                </td>
+                
+                <!-- Статистика с моноширинным шрифтом -->
+                <td class="num fw-bold text-dark">{{ post.games }}</td>
+                <td class="num text-danger fw-semibold">{{ post.goals }}</td>
+                <td class="num text-muted">{{ post.penalty }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Подключение JS-скрипта для динамической сортировки колонок -->
+<script src="{% static 'css/main.js' %}"></script>
+
+<!-- Локальные стили для таблицы вратарей -->
+<style>
+  /* Индикация интерактивности колонок при наведении */
+  .table_sort thead th[data-type]:hover {
+    background-color: rgba(30, 27, 22, 0.05);
+    color: var(--red);
+  }
+
+  .table_sort tbody tr td {
+    vertical-align: middle;
+  }
+
+  /* Инициализация и поддержка вашего CSS-счетчика строк (.countLines) */
+  .countLines {
+    counter-reset: trCount;
+  }
+  .countLines tbody tr td:first-child:before {
+    position: relative;
+    counter-increment: trCount;
+    content: counter(trCount);
+    font-family: var(--font-num);
+  }
+
+  /* Выделение топ-3 вратарей клуба по умолчанию */
+  .table_sort tbody tr:nth-child(1) { background-color: rgba(201, 162, 39, 0.12) !important; }
+  .table_sort tbody tr:nth-child(2) { background-color: rgba(201, 162, 39, 0.06) !important; }
+  .table_sort tbody tr:nth-child(3) { background-color: rgba(201, 162, 39, 0.03) !important; }
+</style>
+{% endblock %}
+
+
+{% comment %} <div class="container col-sm-5 p-1 my-1">
   <h4 align="center"> Goalkeepers League 1</h4>
 </div>
 
@@ -50,4 +134,4 @@
   </script>
 
 </div>
-{% endblock %}
+{% endblock %} {% endcomment %}

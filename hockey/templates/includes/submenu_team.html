@@ -1,11 +1,32 @@
-<div class="submenu">
-    <ul>
-      {% with request.resolver_match.view_name as view_name %}
-      <li style="{% if view_name  == 'rating:history_team' %}background-color: #0b6186{% endif %}"><a href="{% url 'rating:history_team' team %}"> {{ team }} history </a></li>
-      <li style="{% if view_name  == 'rating:season_leaders' %}background-color: #0b6186{% endif %}"><a href="{% url 'rating:season_leaders' team %}">Season Leaders</a></li>
-      <li style="{% if view_name  == 'rating:leaders_career' %}background-color: #0b6186{% endif %}"><a href="{% url 'rating:leaders_career' team %}">Career Leaders</a></li>
-      <li style="{% if view_name  == 'rating:all_time_all_player_one_team' %}background-color: #0b6186{% endif %}"><a href="{% url 'rating:all_time_all_player_one_team' team %}">Skaters</a></li>
-      <li style="{% if view_name  == 'rating:goalie_list_team' %}background-color: #0b6186{% endif %}"><a href="{% url 'rating:goalie_list_team' team %}">Goalies</a></li>
-      {% endwith %}
-    </ul>
-  </div>
+<div class="submenu py-2 mb-4 border-top border-bottom border-ink">
+  <ul class="container d-flex flex-wrap list-unstyled m-0 p-0 justify-content-start align-items-center">
+    {% with request.resolver_match.view_name as view_name %}
+    
+    <!-- История команды -->
+    <li class="nav-item-retro {% if view_name == 'rating:history_team' %}active{% endif %}">
+      <a href="{% url 'rating:history_team' team %}">История {{ team }}</a>
+    </li>
+    
+    <!-- Лидеры сезона -->
+    <li class="nav-item-retro {% if view_name == 'rating:season_leaders' %}active{% endif %}">
+      <a href="{% url 'rating:season_leaders' team %}">Лидеры сезона</a>
+    </li>
+    
+    <!-- Лидеры карьеры -->
+    <li class="nav-item-retro {% if view_name == 'rating:leaders_career' %}active{% endif %}">
+      <a href="{% url 'rating:leaders_career' team %}">Лидеры за карьеру</a>
+    </li>
+    
+    <!-- Полевые игроки -->
+    <li class="nav-item-retro {% if view_name == 'rating:all_time_all_player_one_team' %}active{% endif %}">
+      <a href="{% url 'rating:all_time_all_player_one_team' team %}">Полевые</a>
+    </li>
+    
+    <!-- Вратари -->
+    <li class="nav-item-retro {% if view_name == 'rating:goalie_list_team' %}active{% endif %}">
+      <a href="{% url 'rating:goalie_list_team' team %}">Вратари</a>
+    </li>
+    
+    {% endwith %}
+  </ul>
+</div>

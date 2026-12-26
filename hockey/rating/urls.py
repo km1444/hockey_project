@@ -108,5 +108,15 @@ urlpatterns = [
             template_name='posts/sitemap.xml',
             content_type='application/xml'
         ),
-    )
+    ),
+    path(
+        'teams/',
+        views.teams_list,
+        name='teams_list'
+    ),
+    path(
+        'seasons/',
+        views.seasons_list,
+        name='seasons_list'
+    ),
 ]

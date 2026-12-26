@@ -1,37 +1,41 @@
 <tr>
-    <td>.</td>
-    <td class="first"><a class="text-decoration-none text-reset" href="{% url 'rating:player_detail' post.name__id %}"> {{ post.name__name }}</a></td>
-    <td>{{ post.age }}</td>
-    <td>
+    <td class="num text-muted" style="text-align: center; font-size: 0.85rem; opacity: 0.6;"></td>
+    <td class="first" style="text-align: left; font-weight: 700;">
+        <a class="text-decoration-none text-reset" href="{% url 'rating:player_detail' post.name__id %}">
+            {{ post.name__name }}
+        </a>
+    </td>
+    <td class="num">{{ post.age }}</td>
+    <td class="num">
         {% comment %} <a href="{% url 'rating:team_players_in_season' post.team post.season %}"> 
             {{ post.team }}
         </a> {% endcomment %}
-        {{ post.team__slug }}
+        {{ post.team__title }}
     </td>
-    <td>{{ post.game }}</td>
+    <td class="num">{{ post.game }}</td>
 
     {% if stat_rule == 'Снайперы' %}
-        <td class="table-warning">{{ post.goal }}</td>
+        <td class="table-warning" style="text-align: center">{{ post.goal }}</td>
     {% elif stat_rule != 'Снайперы' %}
-        <td>{{ post.goal }}</td>
+        <td class="num">{{ post.goal }}</td>
     {% endif %}
 
     {% if stat_rule == 'Ассистенты' %}
-        <td class="table-warning">{{ post.assist }}</td>
+        <td class="table-warning" style="text-align: center">{{ post.assist }}</td>
     {% elif stat_rule != 'Ассистенты' %}
-        <td>{{ post.assist }}</td>
+        <td class="num">{{ post.assist }}</td>
     {% endif %}
 
     {% if stat_rule == 'Бомбардиры' %}
-        <td class="table-warning">{{ post.point }}</td>
+        <td class="table-warning" style="text-align: center">{{ post.point }}</td>
     {% elif stat_rule != 'Бомбардиры' %}
-        <td>{{ post.point }}</td>
+        <td class="num">{{ post.point }}</td>
     {% endif %}
 
     {% if stat_rule == 'Штраф' %}
-        <td class="table-warning">{{ post.penalty }}</td>
+        <td class="table-warning" style="text-align: center">{{ post.penalty }}</td>
     {% elif stat_rule != 'Штраф' %}
-        <td>{{ post.penalty }}</td>
+        <td class="num">{{ post.penalty }}</td>
     {% endif %}
     
 </tr>

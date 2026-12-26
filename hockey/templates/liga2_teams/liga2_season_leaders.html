@@ -16,7 +16,146 @@
 
 {% include 'liga2_teams/includes/liga2_submenu_team.html' %}
 
-<div class="container col-5 p-1 my-1">
+<div class="container section pt-2">
+  
+  <!-- Заголовок страницы в архивном стиле -->
+  <div class="page-head mb-4 text-center">
+    <h1 style="display: inline-block;">Рекорды за один сезон</h1>
+  </div>
+
+  <!-- Сетка: строго по 2 таблицы в ряд на экранах md и выше, по 1 на мобильных -->
+  <div class="row row-cols-1 row-cols-md-2 g-4 justify-content-center">
+    
+    <!-- ГОЛЫ -->
+    <div class="col">
+      <div class="leader-column-card">
+        <h5 class="leader-title">Голы</h5>
+        <div class="table-wrap m-0 border-0 shadow-none p-0">
+          <table class="table table-striped table-hover countLines m-0">
+            <thead>
+              <tr>
+                <th scope="col" style="width: 12%;">#</th>
+                <th scope="col" style="text-align: left; width: 50%;">Игрок</th>
+                <th scope="col" class="num" style="width: 23%;">Сезон</th>
+                <th scope="col" class="num" style="width: 15%;">Г</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for elem in top_10_goal %}
+              <tr class="first_place">			
+                <td class="rank num text-muted" style="font-size: 0.85rem;"></td>
+                <td class="first" style="text-align: left; font-weight: 700;">
+                  <a href="{% url 'rating:player_detail' elem.name__id %}" style="color: var(--ink);">{{ elem.name__name }}</a>
+                </td>
+                <td class="num text-muted" style="font-size: 0.85rem;">{{ elem.season__name }}</td>
+                <td class="num fw-bold text-dark">{{ elem.goal }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ПЕРЕДАЧИ -->
+    <div class="col">
+      <div class="leader-column-card">
+        <h5 class="leader-title">Передачи</h5>
+        <div class="table-wrap m-0 border-0 shadow-none p-0">
+          <table class="table table-striped table-hover countLines m-0">
+            <thead>
+              <tr>
+                <th scope="col" style="width: 12%;">#</th>
+                <th scope="col" style="text-align: left; width: 50%;">Игрок</th>
+                <th scope="col" class="num" style="width: 23%;">Сезон</th>
+                <th scope="col" class="num" style="width: 15%;">П</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for elem in top_10_assist %}
+              <tr class="first_place">			
+                <td class="rank num text-muted" style="font-size: 0.85rem;"></td>
+                <td class="first" style="text-align: left; font-weight: 700;">
+                  <a href="{% url 'rating:player_detail' elem.name__id %}" style="color: var(--ink);">{{ elem.name__name }}</a>
+                </td>
+                <td class="num text-muted" style="font-size: 0.85rem;">{{ elem.season__name }}</td>
+                <td class="num fw-bold text-dark">{{ elem.assist }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ОЧКИ -->
+    <div class="col">
+      <div class="leader-column-card border-red-accent">
+        <h5 class="leader-title bg-red-accent">Очки</h5>
+        <div class="table-wrap m-0 border-0 shadow-none p-0">
+          <table class="table table-striped table-hover countLines m-0">
+            <thead>
+              <tr>
+                <th scope="col" style="width: 12%;">#</th>
+                <th scope="col" style="text-align: left; width: 50%;">Игрок</th>
+                <th scope="col" class="num" style="width: 23%;">Сезон</th>
+                <th scope="col" class="num" style="width: 15%;">О</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for elem in top_10_point %}
+              <tr class="first_place">			
+                <td class="rank num text-muted" style="font-size: 0.85rem;"></td>
+                <td class="first" style="text-align: left; font-weight: 700;">
+                  <a href="{% url 'rating:player_detail' elem.name__id %}" style="color: var(--red);">{{ elem.name__name }}</a>
+                </td>
+                <td class="num text-muted" style="font-size: 0.85rem;">{{ elem.season__name }}</td>
+                <td class="num fw-bold" style="color: var(--red);">{{ elem.point }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ШТРАФ -->
+    <div class="col">
+      <div class="leader-column-card">
+        <h5 class="leader-title">Штраф</h5>
+        <div class="table-wrap m-0 border-0 shadow-none p-0">
+          <table class="table table-striped table-hover countLines m-0">
+            <thead>
+              <tr>
+                <th scope="col" style="width: 12%;">#</th>
+                <th scope="col" style="text-align: left; width: 50%;">Игрок</th>
+                <th scope="col" class="num" style="width: 23%;">Сезон</th>
+                <th scope="col" class="num" style="width: 15%;">Штр</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for elem in top_10_penalty %}
+              <tr class="first_place">			
+                <td class="rank num text-muted" style="font-size: 0.85rem;"></td>
+                <td class="first" style="text-align: left; font-weight: 700;">
+                  <a href="{% url 'rating:player_detail' elem.name__id %}" style="color: var(--ink);">{{ elem.name__name }}</a>
+                </td>
+                <td class="num text-muted" style="font-size: 0.85rem;">{{ elem.season__name }}</td>
+                <td class="num fw-bold text-dark">{{ elem.penalty }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+
+
+{% comment %} <div class="container col-5 p-1 my-1">
   <h4 align="center">Season Leaders League 1</h4>
 </div>
   <div class="container-lg">
@@ -100,4 +239,4 @@
   </div>
 </div>
 
-{% endblock %}
+{% endblock %} {% endcomment %}

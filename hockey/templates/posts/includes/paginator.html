@@ -1,33 +1,87 @@
 {% if page_obj.has_other_pages %}
-  <nav aria-label="Page navigation" class="my-3">
-    <ul class="pagination pagination-sm justify-content-center">
-      {% comment %} {% if page_obj.has_previous %} {% endcomment %}
-        <li class="page-item">
-          <a class="page-link text-dark" href="?page=1">Первая</a>
-        </li>
-        {% comment %} <li class="page-item">
-          <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Предыдущая</a>
-        </li> {% endcomment %}
-      {% comment %} {% endif %} {% endcomment %}
+  <nav aria-label="Page navigation" class="my-4">
+    <ul class="pagination pagination-retro justify-content-center m-0 p-0">
+      
+      <!-- Ссылка на первую страницу -->
+      <li class="page-item-retro">
+        <a class="page-link-retro nav-text" href="?page=1">« Первая</a>
+      </li>
+      
+      <!-- Цикличный вывод номеров страниц -->
       {% for i in page_obj.paginator.page_range %}
         {% if page_obj.number == i %}
-          <li class="page-item active">
-            <span class="page-link text-white bg-dark">{{ i }}</span>
+          <!-- Активная страница (Чернильный блок с кремовой цифрой) -->
+          <li class="page-item-retro active">
+            <span class="page-link-retro num-text">{{ i }}</span>
           </li>
         {% else %}
-          <li class="page-item">
-            <a class="page-link text-dark" href="?page={{ i }}">{{ i }}</a>
+          <!-- Неактивные страницы -->
+          <li class="page-item-retro">
+            <a class="page-link-retro num-text" href="?page={{ i }}">{{ i }}</a>
           </li>
         {% endif %}
       {% endfor %}
-      {% comment %} {% if page_obj.has_next %} {% endcomment %}
-        {% comment %} <li class="page-item">
-          <a class="page-link" href="?page={{ page_obj.next_page_number }}">Следующая</a>
-        </li> {% endcomment %}
-        <li class="page-item">
-          <a class="page-link text-dark" href="?page={{ page_obj.paginator.num_pages }}">Последняя</a>
-        </li>
-      {% comment %} {% endif %} {% endcomment %}
+      
+      <!-- Ссылка на последнюю страницу -->
+      <li class="page-item-retro">
+        <a class="page-link-retro nav-text" href="?page={{ page_obj.paginator.num_pages }}">Последняя »</a>
+      </li>
+
     </ul>
   </nav>
 {% endif %}
+
+<!-- Кастомные ретро-стили для пагинатора -->
+<style>
+  .pagination-retro {
+    display: flex;
+    list-style: none;
+    gap: 4px; /* Небольшой зазор в духе картотечных разделителей */
+  }
+
+  .page-item-retro {
+    display: inline-block;
+  }
+
+  .page-link-retro {
+    display: block;
+    padding: 0.35rem 0.75rem;
+    background-color: #fff; /* Белая подложка кнопок, как у таблиц */
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    text-decoration: none;
+    box-shadow: 2px 2px 0 var(--ink); /* Жесткая ретро-тень */
+    transition: all 0.15s ease;
+  }
+
+  /* Шрифты для цифр и управляющих слов */
+  .page-link-retro.num-text {
+    font-family: var(--font-num);
+    font-weight: 700;
+  }
+  .page-link-retro.nav-text {
+    font-family: var(--font-head);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.03em;
+  }
+
+  /* Состояние при наведении курсора */
+  .page-link-retro:hover {
+    color: var(--paper) !important;
+    background-color: var(--red) !important;
+    border-color: var(--red) !important;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+
+  /* Активное состояние (текущая открытая страница) */
+  .page-item-retro.active .page-link-retro {
+    color: var(--paper) !important;
+    background-color: var(--ink) !important;
+    border-color: var(--ink) !important;
+    font-weight: 700;
+    cursor: default;
+    /* Убираем эффект продавливания для активной страницы */
+    transform: none; 
+  }
+</style>

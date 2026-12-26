@@ -11,7 +11,7 @@ def top_5_players(season):
         season__name=season).values(
             'name__id',
             'name__name',
-            'team__slug').annotate(
+            'team__title').annotate(
                 game=Sum('game'),
                 point=Sum('point')).order_by(
                     '-point',
@@ -20,7 +20,7 @@ def top_5_players(season):
         season__name=season).values(
             'name__id',
             'name__name',
-            'team__slug').annotate(
+            'team__title').annotate(
                 game=Sum('game'),
                 goal=Sum('goal')).order_by(
                     '-goal',
@@ -29,7 +29,7 @@ def top_5_players(season):
         season__name=season).values(
             'name__id',
             'name__name',
-            'team__slug').annotate(
+            'team__title').annotate(
                 game=Sum('game'),
                 assist=Sum('assist')).order_by(
                     '-assist',
@@ -38,7 +38,7 @@ def top_5_players(season):
         season__name=season).values(
             'name__id',
             'name__name',
-            'team__slug').annotate(
+            'team__title').annotate(
                 game=Sum('game'),
                 penalty=Sum('penalty')).order_by(
                     '-penalty',

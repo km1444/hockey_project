@@ -1,16 +1,16 @@
   <tr>
-    <td>.</td>
-    <td  class="first">
-      <a class="text-decoration-none text-reset" href="{% url 'rating:player_detail' post.name %}">
+    <td class="num text-muted" style="text-align: center; font-size: 0.85rem;"></td>
+    <td  class="first" style="text-align: left; font-weight: 700;">
+      <a class="text-decoration-none text-reset" href="{% url 'rating:player_detail' post.name %}" style="color: var(--ink);">
         {{ post.name__name }}
       </a>
     </td>
-    <td>{{ post.age }}</td>
-    <td>{{ post.game }}</td>
-    <td>{{ post.goal }}</td>
-    <td>{{ post.assist }}</td>
-    <td class="table-warning">{{ post.point }}</td>
-    <td>{{ post.penalty }}</td>
+    <td class="num text-muted" style="font-size: 0.9rem;">{{ post.age }}</td>
+    <td class="num fw-bold text-dark">{{ post.game }}</td>
+    <td class="num" style="color: #2e7d32;">{{ post.goal }}</td>
+    <td class="num" style="color: #616161;">{{ post.assist }}</td>
+    <td class="num fw-bold bg-light-subtle" style="border-left: 1px dashed var(--line); border-right: 1px dashed var(--line);">{{ post.point }}</td>
+    <td class="num text-muted">{{ post.penalty }}</td>
     {% if request.user.is_authenticated %}
       <td>
         <p>

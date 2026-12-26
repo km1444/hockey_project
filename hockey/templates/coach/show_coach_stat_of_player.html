@@ -1,31 +1,76 @@
-<div class="container col-sm-5 p-1 my-1">
-    <h6>Статистика тренера</h6>
-    <table class="table table-bordered table-hover table-sm">
+<div class="mb-4">
+  <!-- Подзаголовок тренерской секции с архивной двойной линией -->
+  <div class="section-subhead mb-3">
+    <h2 style="font-size: 1.3rem; margin: 0;">Статистика тренера</h2>
+  </div>
+  
+  <!-- Адаптивная обертная структура без жестких рамок ширины -->
+  <div class="table-wrap border shadow-sm rounded overflow-hidden">
+    <table class="table table-striped table-hover m-0 w-100">
       <thead>
         <tr>
-          <th>Season</th>
-          <th>Age</th>
-          <th>Tm</th>
-          <th>Pos</th>
-          <th>Comment</th>
+          <th scope="col" style="text-align: left; width: 15%;">Сезон</th>
+          <th scope="col" class="num" style="width: 12%;">Возраст</th>
+          <th scope="col" style="text-align: left; width: 25%;">Команда</th>
+          <th scope="col" class="num" title="Итоговое место команды в чемпионате" style="width: 15%;">Место</th>
+          <th scope="col" style="text-align: left; width: 33%;">Примечание</th>
         </tr>
       </thead>
       <tbody>
         {% for coach_rec in coach_obj %}
           <tr>
-            <td>{{ coach_rec.season__name }}</td>
-            <td>{{ coach_rec.age }}</td>
-            <td>{{ coach_rec.team__title }}</td>
-            <td>{{ coach_rec.final_position }}</td>
-            {% if coach_rec.full_season %}
-              <td></td>
-            {% elif coach_rec.fired_season %}
-              <td>Ушел по ходу сезона</td>
-            {% elif coach_rec.came_season %}
-              <td>Пришел по ходу сезона</td>
-            {% endif %}
+            <!-- Сезон -->
+            <td style="text-align: left; font-family: var(--font-head); font-weight: 700; color: var(--red);">
+              {{ coach_rec.season__name }}
+            </td>
+            
+            <!-- Возраст тренера -->
+            <td class="num text-muted" style="font-size: 0.9rem;">
+              {{ coach_rec.age }}
+            </td>
+            
+            <!-- Клуб -->
+            <td style="text-align: left; font-weight: 700; color: var(--ink);">
+              {{ coach_rec.team__title }}
+            </td>
+            
+            <!-- Занятое место -->
+            <td class="num fw-bold text-dark" style="font-family: var(--font-head); font-size: 1rem;">
+              {{ coach_rec.final_position }}
+            </td>
+            
+            <!-- Статус/Примечание по работе в сезоне -->
+            <td style="text-align: left; font-size: 0.9rem;">
+              {% if coach_rec.full_season %}
+                <span class="text-muted small">Полный сезон</span>
+              {% elif coach_rec.fired_season %}
+                <span class="badge bg-danger-subtle border text-danger px-2 py-1" style="border-color: rgba(158, 42, 32, 0.2) !important;">
+                  ⚠️ Ушел по ходу сезона
+                </span>
+              {% elif coach_rec.came_season %}
+                <span class="badge bg-success-subtle border text-success px-2 py-1" style="border-color: rgba(46, 125, 50, 0.2) !important;">
+                  📋 Пришел по ходу сезона
+                </span>
+              {% endif %}
+            </td>
           </tr>
         {% endfor %}
       </tbody>
     </table>
   </div>
+</div>
+
+<style>
+  /* Обеспечение растяжения по ширине родителя без горизонтального скролла */
+  .table-wrap .table {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .table tbody tr td {
+    vertical-align: middle;
+  }
+  
+  /* Ретро-минимализм для текстовых плашек примечаний */
+  .bg-danger-subtle { background-color: rgba(158, 42, 32, 0.05); }
+  .bg-success-subtle { background-color: rgba(46, 125, 50, 0.05); }
+</style>

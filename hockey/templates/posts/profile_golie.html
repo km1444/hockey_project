@@ -7,101 +7,249 @@
   <meta name="description" content="Советский хоккеист {{ player.name }} {{ player.year_of_birth }} года рождения">
 {% endblock %}
 
-{% block title %} {{ player.name }} {{ player.year_of_birth }} {% endblock %}
+{% block title %}
+  {{ player.name }} {{ player.year_of_birth }}
+{% endblock %}
 
 {% block content %}
-  <div class="container col-sm-5 py-1"  style="display:flex">
-    <div>
-      {% thumbnail player.photo "100x150" upscale=True padding=True padding_color="#D3D3D3" as im %}
-        <img src="{{ im.url }}">
-      {% endthumbnail %}
-    </div>
-    <div>
-      <h2>{{ player.name }}</h2>
-      <h5>Position : {{ position }}</h5>
-      <h5>Born : {{ player.year_of_birth }}</h5>
-      <a href="{{ player.wikip }}">
-        <img src="{% static 'img/wiki.png' %}" >
-      </a>
-    </div>
-  </div>
+<div class="container section pt-2">
+  <div class="row justify-content-center">
+    <div class="col-12 col-xl-10">
+
+      <!-- Карточка-досье игрока в газетном стиле -->
+      <div class="player-profile-card d-flex flex-column flex-sm-row align-items-center align-items-sm-start mb-4">
+        
+        <!-- Фотография в рамке-паспарту -->
+        <div class="player-photo-wrapper mb-3 mb-sm-0 me-sm-4">
+          {% thumbnail player.photo "100x150" upscale=True padding=True padding_color="#D8CDB9" as im %}
+            <img src="{{ im.url }}" alt="{{ player.name }}" class="player-photo-img">
+          {% empty %}
+            <div class="player-photo-placeholder">🏒</div>
+          {% endthumbnail %}
+        </div>
+        
+        <!-- Биографические данные -->
+        <div class="player-bio-body w-100">
+          <div class="player-name-block border-bottom border-ink pb-2 mb-3">
+            <h1 class="logo-title m-0" style="font-size: clamp(1.8rem, 4vw, 2.5rem);">{{ player.name }}</h1>
+          </div>
+          <div class="player-meta-lines">
+            <p class="meta-line">
+              <span class="meta-label">Позиция:</span>
+              <span class="meta-value fw-bold text-dark text-uppercase" style="font-family: var(--font-head); letter-spacing: 0.5px;">
+                {{ position }}
+              </span>
+            </p>
+            <p class="meta-line">
+              <span class="meta-label">Год рождения:</span>
+              <span class="meta-value num text-dark fw-bold">{{ player.year_of_birth }}</span>
+            </p>
+            
+            {% if player.wikip %}
+              <div class="mt-3">
+                <a href="{{ player.wikip }}" target="_blank" class="wiki-archive-link d-inline-flex align-items-center btn btn-sm rounded-0 border-ink btn-ink">
+                  <span class="font-head me-2" style="font-family: var(--font-head); font-size: 0.8rem; letter-spacing: 0.05em;">Открыть в Wikipedia</span>
+                  <img src="{% static 'img/wiki.png' %}" alt="Wiki" style="height: 14px; width: auto; filter: grayscale(100%);">
+                </a>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
   
+  <!-- Раздел статистики в Высшей лиге -->
   {% if goalkeeper %}
-    <div class="container col-sm-5 p-1 my-1">
-      <h6>Статистика игрока в Высшей лиге</h6>
-      <table class="table table-bordered table-hover table-sm">
-        <thead>
-          <tr>
-            <th>Season</th>
-            <th>Age</th>
-            <th>Team</th>
-            <th>Game</th>
-            <th>Goal</th>
-            <th>Penalty</th>
-          </tr>
-        </thead>
+    <div class="mb-4">
+      <div class="section-subhead mb-3">
+        <h2 style="font-size: 1.3rem; margin: 0;">Статистика выступлений в Высшей лиге</h2>
+      </div>
+      
+      <div class="table-wrap border shadow-sm rounded overflow-hidden">
+        <table class="table table-striped table-hover m-0 w-100">
+          <thead>
+            <tr>
+              <th scope="col" style="text-align: left; width: 15%;">Сезон</th>
+              <th scope="col" class="num" style="width: 10%;">Возраст</th>
+              <th scope="col" style="text-align: left; width: 25%;">Команда</th>
+              <th scope="col" class="num" title="Матчи" style="width: 10%;">Игры</th>
+              <th scope="col" class="num" style="width: 10%; cursor: pointer;" title="Пропущенные шайбы / Голы">Проп. Шайбы</th>
+              <th scope="col" class="num" style="width: 10%; cursor: pointer;" title="Штрафные минуты">Штр</th>
+            </tr>
+          </thead>
         <tbody>
           {% for post in page_obj %}
           <tr>
-            <td>
+            <!-- Сезон -->
+            <td style="text-align: left; font-family: var(--font-head); font-weight: 700;">
               {% ifchanged post.season__name %}
-                <a href="{% url 'rating:create_table' post.season__name %}">
+                <a href="{% url 'rating:create_table' post.season__name %}" style="color: var(--red); text-decoration: none;">
                     {{ post.season__name }}
                 </a>
               {% endifchanged %}
             </td>
-            <td>
+
+            <!-- Возраст -->
+            <td class="num text-muted" style="font-size: 0.9rem;">
               {% ifchanged post.age %}
                 {{ post.age }}
               {% endifchanged %}
             </td>
-            <td>
-                <a href="{% url 'rating:team_players_in_season' post.team__title post.season__name %}"> 
+
+            <!-- Клуб -->
+            <td style="text-align: left; font-weight: 700;">
+                <a href="{% url 'rating:team_players_in_season' post.team__title post.season__name %}" style="color: var(--ink);"> 
                     {{ post.team__title }}
                 </a>
             </td>
-            <td>{{ post.game }}</td>
-            <td>{{ post.goal_against }}</td>
-            <td>{{ post.penalty }}</td>
+
+            <!-- Игровые метрики хоккеиста -->
+            <td class="num text-dark">{{ post.game }}</td>
+            <td class="num" style="color: #2e7d32;">{{ post.goal_against }}</td>
+            <td class="num text-muted">{{ post.penalty }}</td>
           </tr>
           {% endfor %}
         </tbody>
-        <tfoot>
-        <tr>
-          <th>{{ count }} s</th>
+
+        <tfoot class="table-group-divider" style="border-top: 2px solid var(--ink); background-color: rgba(30, 27, 22, 0.02);">
+        <!-- Итоговая строка -->
+        <tr class="fw-bold" style="border-bottom: 1px dashed var(--line);">
+          <th scope="row" style="text-align: left; font-family: var(--font-head); text-transform: uppercase; font-size: 0.8rem; color: var(--ink);">
+            Итого ({{ count }} с.)
+          </th>
           <th></th>
           <th></th>
-          <th>{{ game }}</th>
-          <th>{{ goal_against }}</th>
-          <th>{{ penalty }}</th>
+          <th class="num text-dark">{{ game }}</th>
+          <th class="num" style="color: #2e7d32;">{{ goal_against }}</th>
+          <th class="num text-muted">{{ penalty }}</th>
         </tr>
+
+        <!-- Суммарно по отдельным командам, если их больше одной -->
         {% if amount_teams != 1 %}
           {% for elem in group_teams %}
-          <tr>
+          <tr style="font-size: 0.9rem; opacity: 0.9;">
             <td></td>
             <td></td>
-            <td>
-                <a href="{% url 'rating:goalie_list_team' elem.team__title %}"> 
-                    {{ elem.team__title }}
+            <td style="text-align: left; font-style: italic;">
+                <a href="{% url 'rating:goalie_list_team' elem.team__title %}" style="color: var(--ink); text-decoration: underline;"> 
+                    Всего за {{ elem.team__title }}
                 </a>
             </td>
-            <td>{{ elem.game }}</td>
-            <td>{{ elem.goal_against }}</td>
-            <td>{{ elem.penalty }}</td>
+            <td class="num text-muted">{{ elem.game }}</td>
+            <td class="num text-muted">{{ elem.goal_against }}</td>
+            <td class="num text-muted">{{ elem.penalty }}</td>
           </tr>
           {% endfor %}
         {% endif %}
         </tfoot>
       </table>
     </div>
+    </div>
   {% endif %}
 
   {% if exist_statistic_goalkeeper_of_league1 %}
+  <div class="mb-4 inclusion-wrapper">
   {% show_goalkeeper_detail_of_liga2 player.id %}
+  </div>
   {% endif %}
 
   {% if exist_coach_stat %}
+  <div class="mb-4 inclusion-wrapper">
   {% show_coach_stat_of_player player.id %}
+  </div>
   {% endif %}
+
+     </div>
+  </div>
+</div>
+
+<!-- Локальные стили оформления досье -->
+<style>
+  .player-profile-card {
+    background: var(--paper);
+    padding: 1.5rem;
+    border: 3px double var(--ink); /* Фирменная двойная рамка досье */
+  }
+  
+  .player-photo-wrapper {
+    background: #fff;
+    padding: 6px;
+    border: 1px solid var(--line);
+    box-shadow: 3px 3px 0 var(--ink); /* Ретро жесткая тень */
+    display: inline-block;
+  }
+  
+  .player-photo-img {
+    display: block;
+    width: 100px;
+    height: 150px;
+    object-fit: cover;
+    filter: grayscale(15%); /* Приглушенный винтажный цвет */
+  }
+
+  .player-photo-placeholder {
+    width: 100px;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    background: var(--line);
+    color: var(--dark);
+  }
+
+  .player-bio-body {
+    font-family: var(--font-body);
+    color: var(--ink);
+  }
+
+  .player-meta-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .meta-line {
+    margin: 0;
+    font-size: 1rem;
+    border-bottom: 1px dashed var(--line);
+    padding-bottom: 2px;
+    display: flex;
+    max-width: 320px;
+    justify-content: space-between;
+  }
+
+  .meta-label {
+    opacity: 0.8;
+  }
+
+  .section-subhead {
+    font-family: var(--font-head);
+    text-transform: uppercase;
+    border-bottom: 3px double var(--ink);
+    padding-bottom: .3rem;
+  }
+
+  .wiki-archive-link {
+    transition: all 0.2s ease;
+    border: 1px solid var(--ink) !important;
+    background: #fff !important;
+    color: var(--ink) !important;
+  }
+  .wiki-archive-link:hover {
+    background: var(--ink) !important;
+    color: var(--paper) !important;
+  }
+  .wiki-archive-link:hover img {
+    filter: invert(100%) !important;
+  }
+
+  /* Исправление поведения таблиц для исключения горизонтального скролла */
+  .table-wrap .table {
+  width: 100% !important;
+  min-width: 0 !important;
+  }
+  .table tbody tr td, .table tfoot tr th, .table tfoot tr td {
+  vertical-align: middle;
+  }
   
 {% endblock content %}

@@ -1,17 +1,146 @@
+:root {
+  --paper: #F4EFE4;
+  --ink: #1E1B16;
+  --red: #9E2A20;
+  --gold: #C9A227;
+  --line: #D8CDB9;
+  --dark: #211D1A;
+  --font-head: 'Oswald', 'PT Sans Narrow', sans-serif;
+  --font-body: 'PT Serif', Georgia, serif;
+  --font-num: 'IBM Plex Mono', monospace;
+}
+
 html {
 	font-size: 16px;
 }
 
 body {
-	font-family: 'Roboto', sans-serif;
+	font-family: var(--font-body);
 	font-size: 14px;
 	line-height: 1.25;
 	font-weight: 400;
-	color: #000;
+	color: var(--ink);
 	background-color: #c9cbcd;
 	min-width: 320px;
+	background: var(--paper);
 }
-h1 {
+
+/* --- Шапка --- */
+.site-header {
+  background: var(--paper);
+  color: var(--paper);
+  padding: .75rem 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.site-header .logo {
+  font-family: var(--font-head);
+  font-size: 1.5rem;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--paper);
+  text-decoration: none;
+}
+.site-header .logo span { color: var(--gold); } /* «45» выделяем золотом */
+.site-header nav a {
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--font-head);
+  text-transform: uppercase;
+  font-size: .9rem;
+  margin-left: 1.25rem;
+  opacity: .85;
+}
+.site-header nav a:hover { color: var(--gold); opacity: 1; }
+
+/* Фон под «газету» */
+.bg-paper { background-color: var(--paper); }
+.bg-ink { background-color: var(--ink); }
+
+/* Типографика */
+.logo-title {
+  font-family: var(--font-head);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--ink);
+  margin: 0;
+}
+.num-gold {
+  color: var(--gold);
+  font-weight: 700;
+}
+.league-subtitle {
+  font-family: var(--font-body);
+  color: var(--ink);
+  opacity: .7;
+  font-size: .9rem;
+}
+
+/* Поиск */
+.search-input {
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: .375rem .5rem;
+  border-radius: 6px;
+  font-family: var(--font-body);
+}
+.btn-search {
+  background-color: var(--red);
+  border: none;
+  padding: .375rem .75rem;
+  font-family: var(--font-head);
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+.btn-search:hover { background-color: var(--ink); color: var(--paper); }
+
+/* Баджи и кнопки авторизации */
+.user-badge {
+  font-family: var(--font-head);
+  text-transform: uppercase;
+  color: var(--ink);
+  padding: .25rem .5rem;
+  border: 1px solid var(--ink);
+  border-right: none;
+}
+.btn-ink {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.btn-ink:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Выпадающие меню */
+.dropdown-menu-paper {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink); /* жёсткая тень в духе ретро */
+}
+.border-ink { border-color: var(--ink) !important; }
+
+.stat-menu {
+  font-family: var(--font-num);
+  font-size: .85rem;
+  line-height: 1.3;
+  margin: 0;
+}
+.stat-menu a {
+  color: var(--red);
+  text-decoration: underline;
+}
+.stat-menu a:hover { color: var(--ink); text-decoration: none; }
+
+/* Сетка внутри выпадающих (если нужно) */
+.team_grid, .season_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 2px;
+}
+
+/* h1 {
 	margin-bottom: 0px;
 }
 h2 {
@@ -32,8 +161,9 @@ h5 {
 	margin: 0 0 0 0.3rem;
     /*background: grey;
     border-bottom: 1px solid #c9cbcd;
-    margin: 0 -1px;*/
+    margin: 0 -1px;
 }
+
 .col h5 {
 	font-weight: bold;
     font-size: 1.2em;
@@ -55,8 +185,7 @@ h5 {
     border-bottom-style: solid;
     border-bottom-color: rgb(11, 97, 134);
     overflow: visible;
-    /* height: 126px; */
-    background: #fff;
+	background: #fff;
 }
 img {
 	max-width: 100%;
@@ -71,7 +200,7 @@ a {
 a:hover {
 	color: #555;
 }
-/* Header */
+
 #top-subnav{
 	color: #c9cbcd;
     background-color: #404445;
@@ -112,8 +241,6 @@ a:hover {
 	text-align: center;
 }
 .navbar-brand {
-	/* padding-top: 0.3125rem;
-    padding-bottom: 0.3125rem; */
     margin-right: 1rem;
 	margin-left: 0.8rem;
     font-size: 2rem;
@@ -143,44 +270,180 @@ nav.navbar .dropdown:hover > .dropdown-menu {
    }
 .stat-menu {
 	display: flex;
-}
-/* Header */
+} */
 
-table {
-	box-shadow: 0 0 5px 2px;
+/* header_team begin*/
+ .team-header-card {
+    background: var(--paper);
+    padding: 1.5rem;
+    border: 3px double var(--ink); /* Газетная двойная рамка вокруг досье */
+    margin: 1rem 0;
+  }
+  
+  .team-emblem-wrapper {
+    background: #fff;
+    padding: 8px;
+    border: 1px solid var(--line);
+    box-shadow: 2px 2px 0 var(--ink); /* Ретро жесткая тень */
+    display: inline-block;
+  }
+  
+  .team-emblem-img {
+    display: block;
+    max-width: 125px;
+    height: auto;
+    filter: grayscale(20%); /* Легкий винтажный фильтр */
+  }
+
+  .team-emblem-placeholder {
+    width: 125px;
+    height: 125px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    background: var(--line);
+    color: var(--dark);
+  }
+
+  .team-info-body {
+    font-family: var(--font-body);
+    color: var(--ink);
+  }
+
+  .team-title-block h1 {
+    font-family: var(--font-head);
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+
+  .team-records-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+  
+  @media (min-width: 768px) {
+    .team-records-grid {
+      grid-template-columns: 1fr 1fr; /* На десктопе рекорды встают в 2 колонки */
+      gap: 0.5rem 1.5rem;
+    }
+  }
+
+  .record-line {
+    margin: 0;
+    font-size: 0.95rem;
+    border-bottom: 1px dashed var(--line);
+    padding-bottom: 2px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .record-label {
+    font-weight: 400;
+    opacity: 0.85;
+  }
+
+  .record-value {
+    font-family: var(--font-body);
+  }
+
+  .record-link {
+    color: var(--red);
+    text-decoration: underline;
+    font-weight: 700;
+  }
+  
+  .record-link:hover {
+    color: var(--ink);
+  }
+
+/* header team end */
+
+
+/*Таблицы*/
+
+/* Переопределение Bootstrap-таблиц под ретро-стиль */
+.table-wrap {
+  overflow-x: auto;
+  margin: 1rem 0;
 }
 
-.first {
-  text-align: left;
-  padding-left: 5px;
+.table {
+  font-family: var(--font-body);
+  color: var(--ink);
+  border-color: var(--line);
+  background: #fff; /* белый фон таблицы, страница — кремовая */
+  width: fit-content;
+  min-width: 400px;
+  margin: 0 auto;
 }
 
-.point {
-	background-color: rgb(241, 140, 17);
+/* Заголовки таблицы — узкие, плакатные, как в газете */
+.table thead th {
+  font-family: var(--font-head);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  font-size: .75rem;
+  color: var(--ink);
+  border-bottom: 3px double var(--ink);
+  padding: .4rem .6rem;
+  vertical-align: middle;
 }
 
-table td {
-	text-align: center;
-	white-space: nowrap;
+/* Ячейки — аккуратные, с тонкими линиями */
+.table tbody td {
+  border-color: var(--line);
+  padding: .25rem .6rem;
+  vertical-align: middle;
+  line-height: 1.3;
 }
 
-table thead {
-  background-color: gray;
+/* Чередование строк — мягкая «зебра» */
+.table-striped tbody tr:nth-child(even) {
+  background-color: rgba(30, 27, 22, .03); /* почти прозрачный чернильный */
+}
+
+/* Ховер — деликатный, без «всплывания» */
+.table-hover tbody tr:hover {
+  background-color: rgba(158, 42, 32, .06); /* лёгкий красный оттенок */
+}
+
+/* Цифры — моноширинные, чтобы колонки не «плясали» */
+.num {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
   text-align: center;
 }
 
-table tfoot {
-	background-color: #eee;
-	/* # border-top: solid; */
-	border-top-width: 1,5px;
+.page-head {
+  margin-bottom: 2.5rem;
 }
 
-th {
-  text-align: center;
+.page-head h1 {
+  font-family: var(--font-head);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  line-height: 1.1;
+  color: var(--ink);
+  border-bottom: 4px double var(--ink);       /* двойная чернильная линия — фирменный газетный приём */
+  padding-bottom: .4rem;
+  margin: 0 0 1rem 0;
 }
 
-th:hover {
-    cursor: pointer; /* Буквально приглашение нажать: "Кликай сюда!" */
+/* --- Блоки --- */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 1rem; }
+.section { padding: 2.5rem 0; }
+.section h2 {
+  font-family: var(--font-head);
+  text-transform: uppercase;
+  font-size: 1.5rem;
+  border-bottom: 3px double var(--ink);
+  padding-bottom: .3rem;
+  margin-bottom: 1rem;
 }
 
 .countLines {
@@ -196,26 +459,160 @@ th:hover {
 }
 
 .submenu {
-	background: #edeeef;
-	border-top: 2px solid #c9cbcd;
-	/* position: fixed;
-	top: 0; */
+    background-color: transparent !important; /* Убираем дефолтный серый */
+    border-top: 1px dashed var(--line);
+    border-bottom: 3px double var(--ink); /* Фирменная газетная двойная линия */
+  }
+  .nav-item-retro {
+    font-family: var(--font-head);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    margin-right: 0.5rem;
+    margin-bottom: 0.25rem;
+    margin-top: 0.25rem;
+    transition: all 0.2s ease;
+    border-radius: 4px;
+  }
+  .nav-item-retro a {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.4rem 0.8rem;
+    display: inline-block;
+  }
+  /* Состояние при наведении */
+  .nav-item-retro:not(.active) a:hover {
+    color: var(--red);
+    background-color: rgba(158, 42, 32, 0.05); /* Лёгкий багряный отсвет */
+  }
+  /* Активное состояние в духе архивных картотек */
+  .nav-item-retro.active {
+    background-color: var(--ink) !important;
+  }
+  .nav-item-retro.active a {
+    color: var(--paper) !important;
+    font-weight: 700;
+  }
+
+/* Стили для колонок лидеров */
+.leader-column-card {
+	background: #fff;
+	border: 1px solid var(--line);
+	box-shadow: 3px 3px 0 var(--ink); /* Ретро жесткая тень */
+	height: 100%;
+	display: flex;
+	flex-direction: column;
 }
 
-.submenu ul {
-	/* display: inline-flex; */
-	margin-bottom: 0rem;
-	padding-left: 0rem;
+.leader-title {
+	font-family: var(--font-head);
+	text-transform: uppercase;
+	background-color: var(--ink);
+	color: var(--paper);
+	text-align: center;
+	padding: 0.5rem;
+	margin: 0;
+	font-size: 1.1rem;
+	letter-spacing: 0.05em;
 }
 
-.submenu ul li {
-	display: inline-flex;
+/* Акцентный блок для главной номинации — «Очки» */
+.border-red-accent {
+	border-color: var(--red);
+	box-shadow: 3px 3px 0 var(--red);
+}
+.leader-title.bg-red-accent {
+	background-color: var(--red);
 }
 
-.submenu ul li a{
-	padding: 5px 12px;
-	text-decoration: none;
+.table tbody td {
+	padding: 0.35rem 0.5rem;
+	font-size: 0.85rem;
 }
+
+/* Корректная работа CSS счетчика строк (.countLines) */
+.countLines {
+	counter-reset: trCount;
+}
+.countLines tr td.rank:before {
+	position: relative;
+	counter-increment: trCount;
+	content: counter(trCount);
+	font-family: var(--font-num);
+}
+  
+  /* Первое место в списке выделяем легким золотым фоном */
+.countLines tbody tr:first-child {
+    background-color: rgba(201, 162, 39, 0.08) !important;
+}
+/* конец лидеров */
+
+
+/* Стили для колонок исторических лидеров */
+
+  .leader-column-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    box-shadow: 3px 3px 0 var(--ink); /* Жесткая ретро-колониальная тень */
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .leader-title {
+    font-family: var(--font-head);
+    text-transform: uppercase;
+    background-color: var(--ink);
+    color: var(--paper);
+    text-align: center;
+    padding: 0.5rem;
+    margin: 0;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+  }
+  
+  /* Акцентный блок для абсолютных лидеров (Очки) */
+  .border-red-accent {
+    border-color: var(--red);
+    box-shadow: 3px 3px 0 var(--red);
+  }
+  .leader-title.bg-red-accent {
+    background-color: var(--red);
+  }
+
+ /* ИСПРАВЛЕНИЕ ПРОКРУТКИ: Сбрасываем глобальные ограничения ширины */
+  .leader-column-card .table {
+    width: 100% !important;
+    min-width: 0 !important; /* Убираем min-width: 400px, вызывавший скролл */
+    margin: 0;
+    table-layout: fixed; /* Жестко фиксирует ширину колонок внутри карточки */
+  }
+
+  .leader-column-card .table tbody td {
+    padding: 0.35rem 0.4rem;
+    font-size: 0.85rem;
+    /* Если имя игрока слишком длинное, оно аккуратно перенесется или сократится, не ломая таблицу */
+    overflow: hidden;
+    text-overflow: ellipsis;
+	white-space: nowrap;
+  }
+  
+  /* Работа CSS счетчика (.countLines) */
+  .countLines {
+    counter-reset: trCount;
+  }
+  .countLines tr td.rank:before {
+    position: relative;
+    counter-increment: trCount;
+    content: counter(trCount);
+    font-family: var(--font-num);
+  }
+  
+  /* Абсолютный рекордсмен (1-е место) подсвечивается мягким золотом */
+  .countLines tbody tr:first-child {
+    background-color: rgba(201, 162, 39, 0.08) !important;
+  }
+/* исторические лидеры */
 
 .data_grid {
 	display: flex;

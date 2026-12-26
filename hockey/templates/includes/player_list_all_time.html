@@ -1,10 +1,11 @@
 <tr>
-  <td>{{ start_index | add:forloop.counter }}.</td>
-  <td class="first">
+  <td class="num text-muted" style="text-align: center; font-size: 0.85rem; opacity: 0.6;">{{ start_index | add:forloop.counter }}.</td>
+  <td class="first" style="text-align: left; font-weight: 700;">
     <a class="text-decoration-none text-reset" href="{% url 'rating:player_detail' post.name__id %}">
       {{ post.name__name }}
     </a>
-  <td>{{ post.game }}</td>
+  </td>
+  <td class="num">{{ post.game }}</td>
   
 
     {% comment %} {% if table_name == 'Career Leaders for Points' or table_name == 'Single Season Leaders for Points' %}
@@ -18,13 +19,13 @@
   {% endif %} {% endcomment %}
 
   {% if table_name in "'Most Points Career', 'Most Points Single Season', 'Yearly Leaders for Points'" %}
-    <td>{{ post.point }}</td>
+    <td class="num">{{ post.point }}</td>
   {% elif table_name in "'Most Goals Career', 'Most Goals Single Season', 'Yearly Leaders for Goals'" %}
-    <td>{{ post.goal }}</td>
+    <td class="num">{{ post.goal }}</td>
   {% elif table_name in "'Most Assists Career', 'Most Assists Single Season', 'Yearly Leaders for Assists'" %}
-    <td>{{ post.assist }}</td>
+    <td class="num">{{ post.assist }}</td>
   {% elif table_name in "'Most Penaltys Career', 'Most Penaltys Single Season'" %}
-    <td>{{ post.penalty }}</td>
+    <td class="num">{{ post.penalty }}</td>
   {% endif %}
 
   {% comment %} {% if table_name == 'Single Season Leaders for Points' or table_name == 'Single Season Leaders for Goals' or table_name == 'Single Season Leaders for Assists' or table_name == 'Single Season Leaders for Penaltys' %}
@@ -32,6 +33,6 @@
   {% endif %} {% endcomment %}
 
   {% if table_name in "'Most Points Single Season', 'Most Goals Single Season', 'Most Assists Single Season', 'Most Penaltys Single Season', 'Yearly Leaders for Goals', 'Yearly Leaders for Assists', 'Yearly Leaders for Points'" %}
-    <td>{{ post.season__name }}</td>
+    <td class="num">{{ post.season__name }}</td>
   {% endif %}
 </tr>

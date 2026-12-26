@@ -54,6 +54,7 @@ def history_team(request, team):
         present_in_major_l = True
     context = {
         'team_seasons': sorted_seasons(team_seasons),
+        # 'team_seasons': team_seasons,
         'team': team,
         'count_season': count_season,
         'end_word': end_word(count_season),
@@ -207,7 +208,7 @@ def first_league_team_goalkeepers(request, team):
         'team': team,
         'header_team_season': show_leaders_team_season(team),
         'header_team_career': show_leaders_team_career(team),
-        'title': 'Вратари каманды первой лиги'
+        'title': 'Вратари команды первой лиги'
     }
     return render(request, template, context)
 
@@ -228,5 +229,4 @@ def sorted_seasons(list_season: list) -> list:
         if str(_) not in list_str:
             list_str.append(str(_))
             list_season_new.append(_)
-    # print(len(list_season_new))
     return list_season_new
